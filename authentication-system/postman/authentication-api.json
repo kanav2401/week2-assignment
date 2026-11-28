@@ -1,0 +1,674 @@
+
+{
+  "info": {
+    "name": "SecureAuth API",
+    "description": "Complete API testing collection for SecureAuth Authentication System. Full Stack Development Internship - Week 2, Task 3. Includes registration, login, JWT authentication, CSRF protection, session management, protected routes and logout.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5001/api",
+      "type": "string"
+    },
+    {
+      "key": "csrf_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "test_username",
+      "value": "postmanuser",
+      "type": "string"
+    },
+    {
+      "key": "test_email",
+      "value": "postmanuser@example.com",
+      "type": "string"
+    },
+    {
+      "key": "test_password",
+      "value": "Postman@12345",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Server Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Server is running', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Database is connected', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.database).to.eql('Connected');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health",
+        "description": "Checks whether the SecureAuth backend and MongoDB database are running successfully."
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Generate CSRF Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CSRF token generated successfully', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.csrfToken).to.be.a('string');",
+              "    pm.expect(data.csrfToken.length).to.be.above(0);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    if (data.csrfToken) {",
+              "        pm.collectionVariables.set('csrf_token', data.csrfToken);",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/auth/csrf",
+        "description": "Generates a CSRF token, stores the CSRF cookie and saves the returned token as a collection variable."
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Register User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('User registered successfully', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.user).to.be.an('object');",
+              "});",
+              "",
+              "pm.test('Password is not exposed', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.user).to.not.have.property('password');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{test_username}}\",\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\",\n  \"confirmPassword\": \"{{test_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/register",
+        "description": "Registers a new user with valid credentials. The password is hashed using bcrypt before storage."
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Duplicate Email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Duplicate email is rejected', function () {",
+              "    pm.response.to.have.status(409);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"duplicate_email_test\",\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\",\n  \"confirmPassword\": \"{{test_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/register",
+        "description": "Verifies that an already registered email address cannot be used again."
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Duplicate Username",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Duplicate username is rejected', function () {",
+              "    pm.response.to.have.status(409);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{test_username}}\",\n  \"email\": \"duplicate_username_test@example.com\",\n  \"password\": \"{{test_password}}\",\n  \"confirmPassword\": \"{{test_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/register",
+        "description": "Verifies that an already registered username cannot be used again."
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Invalid Registration",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid registration is rejected', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Validation errors are returned', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(false);",
+              "    pm.expect(data.errors).to.be.an('array');",
+              "    pm.expect(data.errors.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ab\",\n  \"email\": \"invalidemail\",\n  \"password\": \"123\",\n  \"confirmPassword\": \"456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/register",
+        "description": "Tests server-side validation for invalid username, email, weak password and mismatched password confirmation."
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Invalid Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Incorrect password is rejected', function () {",
+              "    pm.response.to.have.status(401);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{test_email}}\",\n  \"password\": \"WrongPassword123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/login",
+        "description": "Verifies that incorrect login credentials are rejected."
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Successful Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login successful', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.user).to.be.an('object');",
+              "    pm.expect(data.session).to.be.an('object');",
+              "});",
+              "",
+              "pm.test('Authentication cookies are issued', function () {",
+              "    pm.expect(pm.cookies.has('secureauth_access')).to.eql(true);",
+              "    pm.expect(pm.cookies.has('secureauth_refresh')).to.eql(true);",
+              "});",
+              "",
+              "pm.test('Password is not exposed', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.user).to.not.have.property('password');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/login",
+        "description": "Authenticates the user, creates a server-side session and issues access and refresh tokens through HttpOnly cookies."
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Get Current User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Authenticated user retrieved', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.user.email).to.eql(pm.collectionVariables.get('test_email'));",
+              "    pm.expect(data.session).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/auth/me",
+        "description": "Retrieves the currently authenticated user's profile and session information."
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Get Dashboard",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Protected dashboard is accessible', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});",
+              "",
+              "pm.test('Dashboard data is complete', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.user).to.be.an('object');",
+              "    pm.expect(data.statistics).to.be.an('object');",
+              "    pm.expect(data.currentSession).to.be.an('object');",
+              "    pm.expect(data.sessions).to.be.an('array');",
+              "    pm.expect(data.security).to.be.an('object');",
+              "});",
+              "",
+              "pm.test('Security configuration is reported', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.security.csrfProtection).to.eql(true);",
+              "    pm.expect(data.security.sessionManagement).to.eql(true);",
+              "    pm.expect(data.security.refreshTokenRotation).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/dashboard",
+        "description": "Retrieves protected dashboard data, account statistics, active sessions and security configuration."
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Refresh Tokens",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Authentication tokens refreshed', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.session).to.be.an('object');",
+              "});",
+              "",
+              "pm.test('Authentication cookies are available', function () {",
+              "    pm.expect(pm.cookies.has('secureauth_access')).to.eql(true);",
+              "    pm.expect(pm.cookies.has('secureauth_refresh')).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/refresh",
+        "description": "Refreshes authentication tokens using a valid refresh cookie and rotates the stored refresh token without extending the fixed session expiration."
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Missing CSRF Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Request without CSRF header is rejected', function () {",
+              "    pm.response.to.have.status(403);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/refresh",
+        "description": "Intentionally omits the CSRF header to verify that CSRF protection rejects unauthorized state-changing requests."
+      },
+      "response": []
+    },
+    {
+      "name": "13 - Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Logout successful', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    pm.collectionVariables.set('csrf_token', '');",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/logout",
+        "description": "Revokes the current server-side session and clears authentication and CSRF cookies."
+      },
+      "response": []
+    },
+    {
+      "name": "14 - Unauthorized Dashboard",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Dashboard access is denied after logout', function () {",
+              "    pm.response.to.have.status(401);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/dashboard",
+        "description": "Verifies that the protected dashboard cannot be accessed after logout."
+      },
+      "response": []
+    },
+    {
+      "name": "15 - Unauthorized Refresh",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const baseUrl = pm.collectionVariables.get('base_url');",
+              "",
+              "pm.sendRequest({",
+              "    url: baseUrl + '/auth/csrf',",
+              "    method: 'GET'",
+              "}, function (error, response) {",
+              "    if (error) {",
+              "        throw new Error('Unable to generate CSRF token: ' + error.message);",
+              "    }",
+              "",
+              "    if (response.code !== 200) {",
+              "        throw new Error('CSRF token generation failed');",
+              "    }",
+              "",
+              "    const data = response.json();",
+              "    pm.collectionVariables.set('csrf_token', data.csrfToken);",
+              "});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Token refresh is denied after logout', function () {",
+              "    pm.response.to.have.status(401);",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.collectionVariables.set('csrf_token', '');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/auth/refresh",
+        "description": "Obtains a fresh CSRF token and verifies that authentication cannot be restored after logout when refresh cookies are absent."
+      },
+      "response": []
+    }
+  ]
+}
