@@ -186,26 +186,47 @@ const Navbar = () => {
       <div className="navbar-container">
 
         {/* =================================
-            APPLICATION LOGO
-        ================================= */}
+        APPLICATION LOGO
+================================= */}
 
-        <Link
-          to="/"
-          className="navbar-brand"
-          aria-label="SecureAuth home"
-        >
-          <img
-            src="/secureauth.svg"
-            alt=""
-            className="navbar-logo"
-            width="40"
-            height="40"
-          />
+<Link
+  to="/"
+  className="navbar-brand"
+  aria-label="SecureAuth home"
+>
+  <div
+    className="navbar-logo"
+    style={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "40px",
+      height: "40px",
+      minWidth: "40px",
+      borderRadius: "12px",
+      background: "linear-gradient(135deg, #6366f1, #4338ca)",
+      color: "#ffffff",
+    }}
+  >
+    <ShieldCheck size={26} strokeWidth={2} />
+  </div>
 
-          <span className="navbar-brand-text">
-            Secure<span>Auth</span>
-          </span>
-        </Link>
+ <span
+  className="navbar-brand-text"
+  style={{
+    display: "inline-flex",
+    flexDirection: "row",
+    alignItems: "center",
+    whiteSpace: "nowrap",
+    fontSize: "22px",
+    fontWeight: "800",
+    letterSpacing: "-0.5px",
+    color: "#0f172a",
+  }}
+>
+  Secure<span style={{ color: "#4f46e5" }}>Auth</span>
+</span>
+</Link>
 
         {/* =================================
             DESKTOP NAVIGATION
@@ -287,15 +308,15 @@ const Navbar = () => {
                 </div>
 
                 {/* Username */}
-                <div className="navbar-user-details">
-                  <span className="navbar-username">
-                    {user?.username || "User"}
-                  </span>
+                <div className="navbar-user-info navbar-user-details">
+  <strong className="navbar-username">
+    {user?.username || "User"}
+  </strong>
 
-                  <span className="navbar-user-role">
-                    My Account
-                  </span>
-                </div>
+  <span className="navbar-user-role">
+    My Account
+  </span>
+</div>
 
                 <ChevronDown
                   size={17}

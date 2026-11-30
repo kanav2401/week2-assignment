@@ -260,12 +260,22 @@ const DashboardPreview = () => {
           {/* Preview sidebar */}
           <div className="preview-sidebar">
 
-            <img
-              src="/secureauth.svg"
-              alt=""
-              width="32"
-              height="32"
-            />
+            <div
+  className="preview-sidebar-logo"
+  style={{
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "36px",
+    height: "36px",
+    borderRadius: "10px",
+    background: "#4f46e5",
+    color: "#ffffff",
+    flexShrink: 0,
+  }}
+>
+  <ShieldCheck size={24} strokeWidth={2} />
+</div>
 
             <div className="preview-sidebar-links">
 
@@ -468,11 +478,17 @@ const Home = () => {
               </div>
 
               <h1 className="hero-title">
-                Your identity.
-                <span className="hero-title-highlight">
-                  Protected.
-                </span>
-              </h1>
+  <span style={{ display: "block" }}>
+    Your identity.
+  </span>
+
+  <span
+    className="hero-title-highlight"
+    style={{ display: "block" }}
+  >
+    Protected.
+  </span>
+</h1>
 
               <p className="hero-description">
                 Experience secure authentication
@@ -1092,7 +1108,7 @@ const Home = () => {
 
                     <Link
                       to="/login"
-                      className="btn btn-light-outline btn-lg"
+                      className="btn btn-outline-light btn-lg"
                     >
                       Sign In
                     </Link>
