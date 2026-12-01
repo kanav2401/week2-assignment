@@ -1,8 +1,10 @@
-
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const mongoose = require("mongoose");
+
+// Load environment variables
+dotenv.config();
 
 const connectDB = require("./config/db");
 const employeeRoutes = require("./routes/employeeRoutes");
@@ -12,21 +14,49 @@ const {
   errorHandler
 } = require("./middleware/errorMiddleware");
 
-// Load environment variables
-dotenv.config();
-
-// Initialize Express
 const app = express();
 
-// Port configuration
 const PORT = process.env.PORT || 5000;
+
+// Allowed frontend origins
+const allowedOrigins = [
+  ...new Set([
+    process.env.CLIENT_URL,
+    "http://localhost:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:4173",
+    "https://kanav2401.github.io"
+  ].filter(Boolean))
+];
 
 // CORS configuration
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"]
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(null, false);
+    },
+
+    methods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS"
+    ],
+
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "Accept"
+    ],
+
+    optionsSuccessStatus: 204
   })
 );
 
@@ -50,6 +80,7 @@ app.get("/api/health", (req, res) => {
     success: isConnected,
     status: isConnected ? "healthy" : "unavailable",
     database: isConnected ? "connected" : "disconnected",
+    version: "1.0.1",
     uptime: process.uptime(),
     timestamp: new Date().toISOString()
   });
@@ -62,21 +93,24 @@ app.use("/api/employees", employeeRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-// Start server after connecting to MongoDB
+// Start server
 const startServer = async () => {
   try {
     if (!process.env.MONGO_URI) {
-      throw new Error("MONGO_URI is missing in the .env file");
+      throw new Error("MONGO_URI is missing");
     }
 
     await connectDB();
 
     app.listen(PORT, "0.0.0.0", () => {
       console.log("----------------------------------------");
-      console.log("Employee Management System");
+      console.log("StaffHub Employee Management System");
+      console.log("Backend Version: 1.0.1");
       console.log(`Server running on port ${PORT}`);
-      console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
-      console.log(`API URL: http://localhost:${PORT}`);
+      console.log(
+        `Environment: ${process.env.NODE_ENV || "development"}`
+      );
+      console.log("Allowed CORS origins:", allowedOrigins);
       console.log("----------------------------------------");
     });
   } catch (error) {
