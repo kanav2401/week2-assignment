@@ -71,7 +71,7 @@ const startServer = async () => {
 
     await connectDB();
 
-    app.listen(PORT, "127.0.0.1", () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log("----------------------------------------");
       console.log("Employee Management System");
       console.log(`Server running on port ${PORT}`);
