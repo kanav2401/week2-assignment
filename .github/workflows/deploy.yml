@@ -1,0 +1,78 @@
+name: Deploy Week 2 Projects to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Create deployment directory
+        run: mkdir -p deployment
+
+      - name: Copy Company Website
+        run: |
+          mkdir -p deployment/company-website
+          cp -r company-website/. deployment/company-website/
+
+      - name: Install StaffHub dependencies
+        working-directory: employee-management/frontend
+        run: npm ci
+
+      - name: Build StaffHub frontend
+        working-directory: employee-management/frontend
+        env:
+          VITE_API_URL: https://staffhub-backend-v0qm.onrender.com/api
+        run: npm run build
+
+      - name: Copy StaffHub production build
+        run: |
+          mkdir -p deployment/employee-management
+          cp -r employee-management/frontend/dist/. deployment/employee-management/
+
+      - name: Disable Jekyll
+        run: touch deployment/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: deployment
+
+  deploy:
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

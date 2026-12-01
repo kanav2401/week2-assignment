@@ -1,16 +1,23 @@
 {
-  "name": "backend",
+  "name": "secureauth-backend",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "SecureAuth - Secure User Authentication and Session Management System",
+  "main": "src/server.js",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "authentication",
+    "mern",
+    "jwt",
+    "express",
+    "mongodb",
+    "security"
+  ],
+  "author": "Kanav Sharma",
   "license": "ISC",
-  "description": "",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
