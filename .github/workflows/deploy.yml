@@ -32,17 +32,24 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Create deployment directory
-        run: mkdir -p deployment
-
-      - name: Copy Company Website
+      - name: Create deployment directories
         run: |
+          mkdir -p deployment
           mkdir -p deployment/company-website
+          mkdir -p deployment/employee-management
+          mkdir -p deployment/authentication-system
+
+      - name: Copy Main Landing Page
+        run: |
+          cp index.html deployment/index.html
+
+      - name: Copy Nexora Company Website
+        run: |
           cp -r company-website/. deployment/company-website/
 
       - name: Install StaffHub dependencies
         working-directory: employee-management/frontend
-        run: npm ci
+        run: npm ci --include=dev
 
       - name: Build StaffHub frontend
         working-directory: employee-management/frontend
@@ -52,11 +59,26 @@ jobs:
 
       - name: Copy StaffHub production build
         run: |
-          mkdir -p deployment/employee-management
           cp -r employee-management/frontend/dist/. deployment/employee-management/
+
+      - name: Copy SecureAuth Showcase
+        run: |
+          cp authentication-system/index.html deployment/authentication-system/index.html
 
       - name: Disable Jekyll
         run: touch deployment/.nojekyll
+
+      - name: Verify deployment files
+        run: |
+          test -f deployment/index.html
+          test -f deployment/company-website/index.html
+          test -f deployment/employee-management/index.html
+          test -f deployment/authentication-system/index.html
+
+          echo "All four index.html files are present."
+          echo "Deployment directory contents:"
+          ls -la deployment
+          ls -la deployment/employee-management
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

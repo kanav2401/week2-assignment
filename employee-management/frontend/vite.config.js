@@ -1,26 +1,26 @@
-import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
 
-  base: "./",
+  base: "/week2-assignment/employee-management/",
 
   server: {
     host: "localhost",
     port: 5173,
-    strictPort: true
+    strictPort: true,
   },
 
   preview: {
     host: "localhost",
     port: 4173,
-    strictPort: true
+    strictPort: true,
   },
 
   build: {
     outDir: "dist",
     emptyOutDir: true,
-    sourcemap: false
-  }
+    sourcemap: false,
+  },
 });

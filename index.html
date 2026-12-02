@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Week 2 Assignments | Full Stack Development</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 18px;
+            background: #1e293b;
+            color: #93c5fd;
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px 24px 60px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(min(100%, 300px), 1fr)
+            );
+            gap: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #6366f1;
+        }
+
+        .task-number {
+            color: #818cf8;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .project-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #a5b4fc;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .technologies span {
+            background: #334155;
+            color: #e2e8f0;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #6366f1;
+        }
+
+        .secondary {
+            border: 1px solid #475569;
+            color: #cbd5e1;
+        }
+
+        .secondary:hover {
+            background: #334155;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #a5b4fc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <span class="badge">WEINTERN INTERNSHIP</span>
+
+        <h1>Week 2 Assignments</h1>
+
+        <p>Full Stack Development Internship</p>
+        <p>Developed by Kanav Sharma</p>
+    </header>
+
+    <main class="container">
+
+        <section class="projects">
+
+            <!-- Task 1 -->
+
+            <article class="card">
+
+                <div class="task-number">TASK 01</div>
+                <div class="project-icon">🌐</div>
+
+                <h2>Nexora Technologies</h2>
+
+                <p class="subtitle">
+                    Responsive Company Website
+                </p>
+
+                <p class="description">
+                    A modern, responsive company website
+                    featuring Home, About, Services and
+                    Contact pages with interactive navigation
+                    and form validation.
+                </p>
+
+                <div class="technologies">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <a href="./company-website/"
+                   class="btn primary">
+                    View Live Project
+                </a>
+
+                <a href="https://github.com/kanav2401/week2-assignment/tree/main/company-website"
+                   class="btn secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Source Code
+                </a>
+
+            </article>
+
+            <!-- Task 2 -->
+
+            <article class="card">
+
+                <div class="task-number">TASK 02</div>
+                <div class="project-icon">👥</div>
+
+                <h2>StaffHub</h2>
+
+                <p class="subtitle">
+                    Employee Management System
+                </p>
+
+                <p class="description">
+                    A full-stack employee management system
+                    supporting CRUD operations, searching,
+                    sorting, input validation and persistent
+                    database storage.
+                </p>
+
+                <div class="technologies">
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>Express</span>
+                    <span>MongoDB</span>
+                </div>
+
+                <a href="./employee-management/"
+                   class="btn primary">
+                    View Live Project
+                </a>
+
+                <a href="https://github.com/kanav2401/week2-assignment/tree/main/employee-management"
+                   class="btn secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Source Code
+                </a>
+
+            </article>
+
+            <!-- Task 3 -->
+
+            <article class="card">
+
+                <div class="task-number">TASK 03</div>
+                <div class="project-icon">🔐</div>
+
+                <h2>SecureAuth</h2>
+
+                <p class="subtitle">
+                    Secure Authentication System
+                </p>
+
+                <p class="description">
+                    A full-stack authentication system with
+                    user registration, login, protected routes,
+                    JWT authentication, password hashing,
+                    session management and CSRF protection.
+                </p>
+
+                <div class="technologies">
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>MongoDB</span>
+                    <span>JWT</span>
+                    <span>Bcrypt</span>
+                </div>
+
+                <a href="./authentication-system/"
+                   class="btn primary">
+                    View Project Details
+                </a>
+
+                <a href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system"
+                   class="btn secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Source Code
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Week 2 | Full Stack Development | WeIntern</p>
+
+        <p>
+            Developed by Kanav Sharma |
+            <a href="https://github.com/kanav2401/week2-assignment">
+                GitHub Repository
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>

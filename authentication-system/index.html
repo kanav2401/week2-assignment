@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureAuth | Authentication System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.7;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        nav a {
+            color: #a5b4fc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 24px;
+        }
+
+        .hero-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1e293b;
+            color: #a5b4fc;
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 7vw, 64px);
+            margin: 15px 0;
+        }
+
+        .hero h2 {
+            color: #a5b4fc;
+            font-size: 23px;
+            font-weight: normal;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 20px auto;
+            color: #94a3b8;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #6366f1;
+        }
+
+        .secondary {
+            border: 1px solid #475569;
+            color: #e2e8f0;
+        }
+
+        .secondary:hover {
+            background: #334155;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 24px 60px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(min(100%, 280px), 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #818cf8;
+            transform: translateY(-4px);
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #e2e8f0;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .technologies span {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: #c7d2fe;
+        }
+
+        .setup {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 28px;
+            border-radius: 14px;
+        }
+
+        .setup h3 {
+            margin: 22px 0 10px;
+        }
+
+        .setup p {
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        pre {
+            background: #020617;
+            color: #a5b4fc;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .notice {
+            background: #1e293b;
+            border-left: 4px solid #818cf8;
+            padding: 20px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid #334155;
+            padding: 30px 20px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #a5b4fc;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 35px 20px;
+            }
+
+            .setup {
+                padding: 18px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="../">← Back to All Projects</a>
+    </nav>
+
+    <header class="hero">
+
+        <div class="hero-icon">🔐</div>
+
+        <span class="badge">
+            WEEK 2 — TASK 03
+        </span>
+
+        <h1>SecureAuth</h1>
+
+        <h2>Secure User Authentication System</h2>
+
+        <p>
+            A full-stack authentication application designed
+            to provide secure user registration, login,
+            protected routes and session management using
+            modern web development technologies.
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn primary"
+               href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system"
+               target="_blank"
+               rel="noopener noreferrer">
+                View Source Code
+            </a>
+
+            <a class="btn secondary"
+               href="https://github.com/kanav2401/week2-assignment/blob/main/authentication-system/README.md"
+               target="_blank"
+               rel="noopener noreferrer">
+                Documentation
+            </a>
+
+            <a class="btn secondary"
+               href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system/screenshots"
+               target="_blank"
+               rel="noopener noreferrer">
+                View Screenshots
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <div class="notice">
+            <strong>Project Availability:</strong>
+            This page is a project showcase hosted on
+            GitHub Pages. The complete authentication
+            application runs locally using its Node.js
+            backend and MongoDB database.
+        </div>
+
+        <!-- Features -->
+
+        <section>
+
+            <h2 class="section-title">Key Features</h2>
+
+            <div class="grid">
+
+                <article class="card">
+                    <div class="icon">👤</div>
+                    <h3>User Registration</h3>
+                    <p>
+                        Create accounts with username,
+                        email and password validation.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">🔑</div>
+                    <h3>Secure Login</h3>
+                    <p>
+                        Authenticate users by verifying
+                        credentials against the database.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">🛡️</div>
+                    <h3>Password Hashing</h3>
+                    <p>
+                        Protect stored passwords using
+                        bcrypt hashing.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">🎫</div>
+                    <h3>JWT Authentication</h3>
+                    <p>
+                        Access and refresh tokens for
+                        authenticated user sessions.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">🍪</div>
+                    <h3>HttpOnly Cookies</h3>
+                    <p>
+                        Store authentication tokens in
+                        cookies inaccessible to client-side
+                        JavaScript.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">🔒</div>
+                    <h3>Protected Routes</h3>
+                    <p>
+                        Restrict dashboard and profile
+                        access to authenticated users.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">🔄</div>
+                    <h3>Session Management</h3>
+                    <p>
+                        Refresh authentication tokens
+                        and manage session expiration.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">⚡</div>
+                    <h3>CSRF Protection</h3>
+                    <p>
+                        Validate tokens on state-changing
+                        requests to reduce CSRF risks.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="icon">🚪</div>
+                    <h3>Secure Logout</h3>
+                    <p>
+                        Revoke the current session and
+                        clear authentication cookies.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Technology Stack -->
+
+        <section>
+
+            <h2 class="section-title">Technology Stack</h2>
+
+            <div class="technologies">
+                <span>React.js</span>
+                <span>Vite</span>
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>MongoDB</span>
+                <span>Mongoose</span>
+                <span>JWT</span>
+                <span>Bcrypt</span>
+                <span>Axios</span>
+                <span>Helmet</span>
+                <span>React Router</span>
+                <span>Postman</span>
+            </div>
+
+        </section>
+
+        <!-- Documentation -->
+
+        <section>
+
+            <h2 class="section-title">
+                Project Documentation
+            </h2>
+
+            <div class="grid">
+
+                <article class="card">
+
+                    <h3>API Documentation</h3>
+
+                    <p>
+                        Authentication endpoints, request
+                        formats and response details.
+                    </p>
+
+                    <a class="btn secondary"
+                       href="https://github.com/kanav2401/week2-assignment/blob/main/authentication-system/docs/API-DOCUMENTATION.md"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View API Documentation
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Security Documentation</h3>
+
+                    <p>
+                        Password hashing, token handling,
+                        session management and security
+                        implementation details.
+                    </p>
+
+                    <a class="btn secondary"
+                       href="https://github.com/kanav2401/week2-assignment/blob/main/authentication-system/docs/SECURITY.md"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Security Notes
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Postman Collection</h3>
+
+                    <p>
+                        API requests for testing registration,
+                        login, protected routes and logout.
+                    </p>
+
+                    <a class="btn secondary"
+                       href="https://github.com/kanav2401/week2-assignment/blob/main/authentication-system/postman/authentication-api.json"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Collection
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Local Setup -->
+
+        <section>
+
+            <h2 class="section-title">
+                Run Project Locally
+            </h2>
+
+            <div class="setup">
+
+                <h3>1. Clone the Repository</h3>
+
+                <pre>git clone https://github.com/kanav2401/week2-assignment.git
+cd week2-assignment/authentication-system</pre>
+
+                <h3>2. Configure Backend</h3>
+
+                <pre>cd backend
+npm install</pre>
+
+                <p>
+                    Create a backend .env file using the
+                    environment variables documented in the
+                    project README. Configure your MongoDB
+                    connection and generate separate JWT
+                    and CSRF secrets.
+                </p>
+
+                <pre>npm run dev</pre>
+
+                <p>
+                    Backend: http://localhost:5001
+                </p>
+
+                <h3>3. Configure Frontend</h3>
+
+                <p>
+                    Open another terminal from the
+                    authentication-system directory.
+                </p>
+
+                <pre>cd frontend
+npm install</pre>
+
+                <p>Create a frontend .env file:</p>
+
+                <pre>VITE_API_URL=http://localhost:5001/api
+VITE_APP_NAME=SecureAuth
+VITE_APP_VERSION=1.0.0</pre>
+
+                <pre>npm run dev</pre>
+
+                <p>
+                    Frontend: http://localhost:5174
+                </p>
+
+                <h3>4. Test the Application</h3>
+
+                <p>
+                    Register a new account, log in,
+                    access the protected dashboard,
+                    view your profile and log out.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            SecureAuth — Week 2 Full Stack Development
+        </p>
+
+        <p>Developed by Kanav Sharma | WeIntern</p>
+
+        <p>
+            <a href="../">All Projects</a>
+            |
+            <a href="https://github.com/kanav2401/week2-assignment">
+                GitHub Repository
+            </a>
+        </p>
+
+    </footer>
+
+</body>
+</html>
