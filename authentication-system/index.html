@@ -1,16 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="SecureAuth - A full-stack MERN authentication system featuring JWT authentication, protected routes and secure session management.">
+
+    <meta name="theme-color" content="#0f172a">
 
     <title>SecureAuth | Authentication System</title>
 
     <style>
+
+        /* GLOBAL STYLES */
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -20,21 +35,45 @@
             line-height: 1.7;
         }
 
+        a:focus-visible {
+            outline: 3px solid #a5b4fc;
+            outline-offset: 4px;
+        }
+
+        /* NAVIGATION */
+
         nav {
             max-width: 1200px;
             margin: auto;
             padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         nav a {
             color: #a5b4fc;
             text-decoration: none;
             font-weight: bold;
+            font-size: 14px;
         }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* HERO SECTION */
 
         .hero {
             text-align: center;
-            padding: 60px 24px;
+            padding: 50px 24px 60px;
+            background: radial-gradient(
+                ellipse at top,
+                rgba(79, 70, 229, 0.16),
+                transparent 70%
+            );
         }
 
         .hero-icon {
@@ -45,6 +84,7 @@
         .badge {
             display: inline-block;
             background: #1e293b;
+            border: 1px solid #334155;
             color: #a5b4fc;
             padding: 7px 18px;
             border-radius: 30px;
@@ -52,9 +92,31 @@
             letter-spacing: 1px;
         }
 
+        .live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
         h1 {
             font-size: clamp(40px, 7vw, 64px);
             margin: 15px 0;
+            line-height: 1.2;
         }
 
         .hero h2 {
@@ -68,6 +130,8 @@
             margin: 20px auto;
             color: #94a3b8;
         }
+
+        /* BUTTONS */
 
         .buttons {
             display: flex;
@@ -83,6 +147,8 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
+            font-size: 14px;
+            text-align: center;
             transition: 0.3s;
         }
 
@@ -104,6 +170,8 @@
             background: #334155;
         }
 
+        /* MAIN CONTAINER */
+
         .container {
             max-width: 1200px;
             margin: auto;
@@ -116,13 +184,51 @@
 
         .section-title {
             font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #94a3b8;
+            font-size: 15px;
             margin-bottom: 25px;
         }
+
+        /* PROJECT OVERVIEW */
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .stat {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            color: #a5b4fc;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* FEATURE CARDS */
 
         .grid {
             display: grid;
             grid-template-columns: repeat(
-                auto-fit, minmax(min(100%, 280px), 1fr)
+                auto-fit,
+                minmax(min(100%, 280px), 1fr)
             );
             gap: 20px;
         }
@@ -132,6 +238,8 @@
             border: 1px solid #334155;
             border-radius: 14px;
             padding: 25px;
+            display: flex;
+            flex-direction: column;
             transition: 0.3s;
         }
 
@@ -148,12 +256,20 @@
         .card h3 {
             margin-bottom: 10px;
             color: #e2e8f0;
+            font-size: 19px;
         }
 
         .card p {
             color: #94a3b8;
             font-size: 14px;
+            flex-grow: 1;
         }
+
+        .card .btn {
+            margin-top: 20px;
+        }
+
+        /* TECHNOLOGIES */
 
         .technologies {
             display: flex;
@@ -167,7 +283,78 @@
             padding: 10px 18px;
             border-radius: 8px;
             color: #c7d2fe;
+            font-size: 14px;
         }
+
+        /* DEPLOYMENT ARCHITECTURE */
+
+        .architecture {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .architecture-box {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 22px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .architecture-box h3 {
+            color: #c7d2fe;
+            margin-bottom: 6px;
+        }
+
+        .architecture-box p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .arrow {
+            color: #818cf8;
+            font-size: 28px;
+            padding: 10px;
+        }
+
+        /* DEPLOYMENT LINKS */
+
+        .deployment {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .deployment-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .deployment-row:last-child {
+            border-bottom: none;
+        }
+
+        .deployment-row h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .deployment-row p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* LOCAL SETUP */
 
         .setup {
             background: #1e293b;
@@ -180,9 +367,14 @@
             margin: 22px 0 10px;
         }
 
+        .setup h3:first-child {
+            margin-top: 0;
+        }
+
         .setup p {
             color: #cbd5e1;
             margin-bottom: 12px;
+            font-size: 14px;
         }
 
         pre {
@@ -195,14 +387,24 @@
             margin-bottom: 15px;
         }
 
+        /* NOTICE */
+
         .notice {
             background: #1e293b;
+            border: 1px solid #334155;
             border-left: 4px solid #818cf8;
             padding: 20px;
             border-radius: 8px;
             color: #cbd5e1;
             margin-bottom: 35px;
+            font-size: 14px;
         }
+
+        .notice strong {
+            color: #a5b4fc;
+        }
+
+        /* FOOTER */
 
         footer {
             text-align: center;
@@ -212,15 +414,41 @@
             font-size: 14px;
         }
 
+        footer p {
+            margin-bottom: 7px;
+        }
+
         footer a {
             color: #a5b4fc;
             text-decoration: none;
         }
 
-        @media (max-width: 600px) {
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            .overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
             .hero {
                 padding: 35px 20px;
             }
+
+            .container {
+                padding: 20px 18px 40px;
+            }
+
+            .architecture {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
 
             .setup {
                 padding: 18px;
@@ -229,22 +457,82 @@
             .buttons {
                 flex-direction: column;
             }
+
+            .hero h2 {
+                font-size: 19px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .deployment-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .deployment-row .btn {
+                width: 100%;
+            }
+
+            .live-status {
+                margin-left: 0;
+                margin-top: 8px;
+            }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
     </style>
+
 </head>
 
 <body>
 
+    <!-- NAVIGATION -->
+
     <nav>
-        <a href="../">← Back to All Projects</a>
+
+        <a href="../">
+            ← Back to All Projects
+        </a>
+
+        <a href="https://secureauth-3wbz.onrender.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Launch SecureAuth ↗
+        </a>
+
     </nav>
+
+    <!-- HERO SECTION -->
 
     <header class="hero">
 
-        <div class="hero-icon">🔐</div>
+        <div class="hero-icon" aria-hidden="true">
+            🔐
+        </div>
 
         <span class="badge">
             WEEK 2 — TASK 03
+        </span>
+
+        <span class="live-status">
+            <span class="status-dot"></span>
+            DEPLOYED
         </span>
 
         <h1>SecureAuth</h1>
@@ -252,15 +540,22 @@
         <h2>Secure User Authentication System</h2>
 
         <p>
-            A full-stack authentication application designed
-            to provide secure user registration, login,
-            protected routes and session management using
-            modern web development technologies.
+            A full-stack MERN authentication application
+            featuring secure user registration, login,
+            protected routes, JWT authentication,
+            password hashing and session management.
         </p>
 
         <div class="buttons">
 
             <a class="btn primary"
+               href="https://secureauth-3wbz.onrender.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Launch Live Application
+            </a>
+
+            <a class="btn secondary"
                href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system"
                target="_blank"
                rel="noopener noreferrer">
@@ -287,132 +582,410 @@
 
     <main class="container">
 
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="overview"
+                 aria-label="Project overview">
+
+            <div class="stat">
+                <span class="stat-value">MERN</span>
+                <span class="stat-label">Technology Stack</span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-value">JWT</span>
+                <span class="stat-label">Authentication</span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-value">REST</span>
+                <span class="stat-label">API Architecture</span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-value">Render</span>
+                <span class="stat-label">Cloud Hosting</span>
+            </div>
+
+        </section>
+
+        <!-- DEPLOYMENT NOTICE -->
+
         <div class="notice">
-            <strong>Project Availability:</strong>
-            This page is a project showcase hosted on
-            GitHub Pages. The complete authentication
-            application runs locally using its Node.js
-            backend and MongoDB database.
+
+            <strong>Live Application Available:</strong>
+
+            SecureAuth is deployed on Render with its React
+            frontend, Express backend and MongoDB Atlas database.
+
+            The free-tier service may take a minute or longer
+            to start after inactivity. Please use fictional
+            information and demo credentials when testing.
+
         </div>
 
-        <!-- Features -->
+        <!-- KEY FEATURES -->
 
         <section>
 
             <h2 class="section-title">Key Features</h2>
 
+            <p class="section-description">
+                Authentication, authorization and session
+                management features implemented in SecureAuth.
+            </p>
+
             <div class="grid">
 
                 <article class="card">
+
                     <div class="icon">👤</div>
+
                     <h3>User Registration</h3>
+
                     <p>
                         Create accounts with username,
-                        email and password validation.
+                        email, password and confirm password
+                        validation.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">🔑</div>
+
                     <h3>Secure Login</h3>
+
                     <p>
                         Authenticate users by verifying
-                        credentials against the database.
+                        credentials against the database
+                        and handling invalid login attempts.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">🛡️</div>
+
                     <h3>Password Hashing</h3>
+
                     <p>
                         Protect stored passwords using
-                        bcrypt hashing.
+                        bcrypt hashing with configurable
+                        salt rounds.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">🎫</div>
+
                     <h3>JWT Authentication</h3>
+
                     <p>
                         Access and refresh tokens for
-                        authenticated user sessions.
+                        authenticated user sessions and
+                        token renewal.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">🍪</div>
+
                     <h3>HttpOnly Cookies</h3>
+
                     <p>
                         Store authentication tokens in
                         cookies inaccessible to client-side
                         JavaScript.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">🔒</div>
+
                     <h3>Protected Routes</h3>
+
                     <p>
                         Restrict dashboard and profile
-                        access to authenticated users.
+                        access to authenticated users
+                        through authorization middleware.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">🔄</div>
+
                     <h3>Session Management</h3>
+
                     <p>
-                        Refresh authentication tokens
-                        and manage session expiration.
+                        Manage session expiration,
+                        refresh token rotation and
+                        persistent authentication.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">⚡</div>
+
                     <h3>CSRF Protection</h3>
+
                     <p>
-                        Validate tokens on state-changing
-                        requests to reduce CSRF risks.
+                        Validate CSRF tokens on
+                        state-changing requests to
+                        reduce cross-site request forgery risks.
                     </p>
+
                 </article>
 
                 <article class="card">
+
                     <div class="icon">🚪</div>
+
                     <h3>Secure Logout</h3>
+
                     <p>
-                        Revoke the current session and
-                        clear authentication cookies.
+                        Revoke the current server-side
+                        session and clear authentication
+                        cookies.
                     </p>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="icon">⏱️</div>
+
+                    <h3>Rate Limiting</h3>
+
+                    <p>
+                        Limit repeated API and login
+                        requests to reduce brute-force
+                        attempts and excessive usage.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="icon">📋</div>
+
+                    <h3>Input Validation</h3>
+
+                    <p>
+                        Validate user inputs and prevent
+                        duplicate email addresses and
+                        usernames.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="icon">📱</div>
+
+                    <h3>Responsive Interface</h3>
+
+                    <p>
+                        Modern authentication pages,
+                        dashboard and profile layouts
+                        designed for different screen sizes.
+                    </p>
+
                 </article>
 
             </div>
 
         </section>
 
-        <!-- Technology Stack -->
+        <!-- TECHNOLOGY STACK -->
 
         <section>
 
-            <h2 class="section-title">Technology Stack</h2>
+            <h2 class="section-title">
+                Technology Stack
+            </h2>
+
+            <p class="section-description">
+                Technologies and tools used for development,
+                authentication, testing and deployment.
+            </p>
 
             <div class="technologies">
+
                 <span>React.js</span>
                 <span>Vite</span>
                 <span>Node.js</span>
                 <span>Express.js</span>
                 <span>MongoDB</span>
+                <span>MongoDB Atlas</span>
                 <span>Mongoose</span>
                 <span>JWT</span>
                 <span>Bcrypt</span>
                 <span>Axios</span>
                 <span>Helmet</span>
                 <span>React Router</span>
+                <span>Express Validator</span>
                 <span>Postman</span>
+                <span>Render</span>
+                <span>GitHub</span>
+
             </div>
 
         </section>
 
-        <!-- Documentation -->
+        <!-- DEPLOYMENT ARCHITECTURE -->
+
+        <section>
+
+            <h2 class="section-title">
+                Deployment Architecture
+            </h2>
+
+            <p class="section-description">
+                The frontend and backend are hosted together
+                on Render to support same-origin authentication.
+            </p>
+
+            <div class="architecture">
+
+                <div class="architecture-box">
+
+                    <h3>React Frontend</h3>
+
+                    <p>
+                        Registration, Login, Dashboard
+                        and Profile
+                    </p>
+
+                </div>
+
+                <div class="arrow" aria-hidden="true">
+                    ↕
+                </div>
+
+                <div class="architecture-box">
+
+                    <h3>Node.js + Express Backend</h3>
+
+                    <p>
+                        REST API, JWT Authentication,
+                        CSRF Protection and Session Management
+                    </p>
+
+                </div>
+
+                <div class="arrow" aria-hidden="true">
+                    ↕
+                </div>
+
+                <div class="architecture-box">
+
+                    <h3>MongoDB Atlas</h3>
+
+                    <p>
+                        User Accounts, Hashed Passwords
+                        and Authentication Sessions
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LIVE DEPLOYMENT LINKS -->
+
+        <section>
+
+            <h2 class="section-title">
+                Live Deployment
+            </h2>
+
+            <div class="deployment">
+
+                <div class="deployment-row">
+
+                    <div>
+
+                        <h3>SecureAuth Application</h3>
+
+                        <p>
+                            Complete frontend and backend
+                            hosted on Render.
+                        </p>
+
+                    </div>
+
+                    <a class="btn primary"
+                       href="https://secureauth-3wbz.onrender.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open Application
+                    </a>
+
+                </div>
+
+                <div class="deployment-row">
+
+                    <div>
+
+                        <h3>REST API</h3>
+
+                        <p>
+                            SecureAuth backend API
+                            information endpoint.
+                        </p>
+
+                    </div>
+
+                    <a class="btn secondary"
+                       href="https://secureauth-3wbz.onrender.com/api"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open API
+                    </a>
+
+                </div>
+
+                <div class="deployment-row">
+
+                    <div>
+
+                        <h3>API Health Check</h3>
+
+                        <p>
+                            Check server, database and
+                            frontend build availability.
+                        </p>
+
+                    </div>
+
+                    <a class="btn secondary"
+                       href="https://secureauth-3wbz.onrender.com/api/health"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Check Server Health
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DOCUMENTATION -->
 
         <section>
 
@@ -424,11 +997,35 @@
 
                 <article class="card">
 
+                    <div class="icon">📘</div>
+
+                    <h3>Project README</h3>
+
+                    <p>
+                        Project overview, features,
+                        folder structure, installation
+                        and execution instructions.
+                    </p>
+
+                    <a class="btn secondary"
+                       href="https://github.com/kanav2401/week2-assignment/blob/main/authentication-system/README.md"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View README
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="icon">📄</div>
+
                     <h3>API Documentation</h3>
 
                     <p>
-                        Authentication endpoints, request
-                        formats and response details.
+                        Authentication endpoints,
+                        request formats, response details
+                        and error handling.
                     </p>
 
                     <a class="btn secondary"
@@ -441,6 +1038,8 @@
                 </article>
 
                 <article class="card">
+
+                    <div class="icon">🛡️</div>
 
                     <h3>Security Documentation</h3>
 
@@ -461,11 +1060,14 @@
 
                 <article class="card">
 
+                    <div class="icon">🧪</div>
+
                     <h3>Postman Collection</h3>
 
                     <p>
-                        API requests for testing registration,
-                        login, protected routes and logout.
+                        API requests for testing
+                        registration, login, protected
+                        routes and logout.
                     </p>
 
                     <a class="btn secondary"
@@ -477,17 +1079,64 @@
 
                 </article>
 
+                <article class="card">
+
+                    <div class="icon">🖼️</div>
+
+                    <h3>Project Screenshots</h3>
+
+                    <p>
+                        Screenshots demonstrating
+                        the application interface
+                        and authentication functionality.
+                    </p>
+
+                    <a class="btn secondary"
+                       href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system/screenshots"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Screenshots
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="icon">💻</div>
+
+                    <h3>Complete Source Code</h3>
+
+                    <p>
+                        Frontend and backend source
+                        files, configuration and
+                        project resources.
+                    </p>
+
+                    <a class="btn secondary"
+                       href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub Source
+                    </a>
+
+                </article>
+
             </div>
 
         </section>
 
-        <!-- Local Setup -->
+        <!-- LOCAL SETUP -->
 
         <section>
 
             <h2 class="section-title">
                 Run Project Locally
             </h2>
+
+            <p class="section-description">
+                SecureAuth can also be installed and
+                executed in a local development environment.
+            </p>
 
             <div class="setup">
 
@@ -496,17 +1145,23 @@
                 <pre>git clone https://github.com/kanav2401/week2-assignment.git
 cd week2-assignment/authentication-system</pre>
 
-                <h3>2. Configure Backend</h3>
+                <h3>2. Install Backend Dependencies</h3>
 
                 <pre>cd backend
-npm install</pre>
+npm ci</pre>
+
+                <h3>3. Configure Backend Environment</h3>
 
                 <p>
                     Create a backend .env file using the
-                    environment variables documented in the
-                    project README. Configure your MongoDB
-                    connection and generate separate JWT
-                    and CSRF secrets.
+                    environment variables documented in
+                    the project README.
+                </p>
+
+                <p>
+                    Configure your MongoDB connection,
+                    development environment, JWT secrets
+                    and CSRF secret.
                 </p>
 
                 <pre>npm run dev</pre>
@@ -515,7 +1170,7 @@ npm install</pre>
                     Backend: http://localhost:5001
                 </p>
 
-                <h3>3. Configure Frontend</h3>
+                <h3>4. Install Frontend Dependencies</h3>
 
                 <p>
                     Open another terminal from the
@@ -523,9 +1178,13 @@ npm install</pre>
                 </p>
 
                 <pre>cd frontend
-npm install</pre>
+npm ci</pre>
 
-                <p>Create a frontend .env file:</p>
+                <h3>5. Configure Frontend Environment</h3>
+
+                <p>
+                    Create a frontend .env file:
+                </p>
 
                 <pre>VITE_API_URL=http://localhost:5001/api
 VITE_APP_NAME=SecureAuth
@@ -537,13 +1196,44 @@ VITE_APP_VERSION=1.0.0</pre>
                     Frontend: http://localhost:5174
                 </p>
 
-                <h3>4. Test the Application</h3>
+                <h3>6. Test Authentication</h3>
 
                 <p>
-                    Register a new account, log in,
+                    Register a demo account, log in,
                     access the protected dashboard,
-                    view your profile and log out.
+                    view your profile, refresh the page
+                    and log out.
                 </p>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL CTA -->
+
+        <section class="architecture">
+
+            <h2>Experience SecureAuth</h2>
+
+            <p style="color: #94a3b8; margin-top: 10px;">
+                Explore the deployed authentication
+                application or review the complete
+                source code on GitHub.
+            </p>
+
+            <div class="buttons">
+
+                <a class="btn primary"
+                   href="https://secureauth-3wbz.onrender.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Launch Live Application
+                </a>
+
+                <a class="btn secondary"
+                   href="../">
+                    Explore Other Projects
+                </a>
 
             </div>
 
@@ -551,23 +1241,48 @@ VITE_APP_VERSION=1.0.0</pre>
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
 
         <p>
             SecureAuth — Week 2 Full Stack Development
         </p>
 
-        <p>Developed by Kanav Sharma | WeIntern</p>
+        <p>
+            Designed and Developed by Kanav Sharma | WeIntern
+        </p>
 
         <p>
-            <a href="../">All Projects</a>
+
+            <a href="../">
+                All Projects
+            </a>
+
             |
-            <a href="https://github.com/kanav2401/week2-assignment">
+
+            <a href="https://github.com/kanav2401/week2-assignment"
+               target="_blank"
+               rel="noopener noreferrer">
                 GitHub Repository
             </a>
+
+            |
+
+            <a href="https://secureauth-3wbz.onrender.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Live Application
+            </a>
+
+        </p>
+
+        <p>
+            &copy; 2026 Kanav Sharma
         </p>
 
     </footer>
 
 </body>
+
 </html>

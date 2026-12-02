@@ -1,520 +1,443 @@
+# StaffHub — Employee Management System
 
-# StaffHub - Employee Management System
+## Task 2 | Week 2 | Full Stack Development Internship
 
-## Week 2 - Task 2 | Full Stack Development Internship
+**Developed by:** Kanav Sharma  
+**Internship:** WeIntern
 
-StaffHub is a modern, responsive Employee Management System built using the MERN stack. It provides an HR administration interface for managing employee records, monitoring workforce statistics, and performing CRUD operations with persistent cloud database storage.
+---
 
-## Features
+## Live Demo
 
-- Interactive HR dashboard
-- Total employee and department statistics
-- Total and average salary calculations
-- Department-wise employee distribution
-- Recently added employees
-- Add new employees
-- View employee records
-- Edit existing employee information
-- Delete employees with confirmation
-- Real-time search with debouncing
-- Department-based filtering
-- Ascending and descending sorting
-- Sortable table columns
-- Frontend and backend form validation
+- [Live Application](https://kanav2401.github.io/week2-assignment/employee-management/)
+- [Backend API](https://staffhub-backend-v0qm.onrender.com/)
+- [API Health Check](https://staffhub-backend-v0qm.onrender.com/api/health)
+- [Source Code](https://github.com/kanav2401/week2-assignment/tree/main/employee-management)
+- [All Week 2 Projects](https://kanav2401.github.io/week2-assignment/)
+
+> The backend is hosted on Render's free tier.
+> The first request after inactivity may take a minute
+> or longer. Wait for the backend to start and retry.
+
+---
+
+## Project Overview
+
+StaffHub is a full-stack employee management application
+developed using the MERN stack.
+
+The application provides a responsive interface for
+creating, viewing, updating and deleting employee records.
+
+It demonstrates frontend and backend integration,
+RESTful API development, database management, input
+validation and cloud deployment.
+
+Employee records are stored persistently in MongoDB Atlas.
+
+---
+
+## Project Objectives
+
+- Develop a complete MERN stack application.
+- Implement employee CRUD operations.
+- Design a responsive management interface.
+- Develop RESTful backend APIs.
+- Integrate MongoDB for persistent storage.
+- Implement input validation and error handling.
+- Test API endpoints using Postman.
+- Deploy frontend and backend services.
+
+---
+
+## Key Features
+
+### Employee Management
+
+- Add new employee records.
+- View existing employee records.
+- Update employee information.
+- Delete employee records.
+- Store employee data persistently.
+
+### Search and Sorting
+
+- Search employee records.
+- Sort employee information.
+- Display records through a structured interface.
+
+### User Interface
+
+- Responsive employee dashboard
+- Employee management forms
 - Loading indicators
-- Success and error notifications
-- Responsive desktop and mobile interface
-- Persistent MongoDB Atlas database
-- RESTful API architecture
-- Postman API testing
-
-## Technology Stack
-
-### Frontend
-
-- React.js
-- Vite
-- React Router DOM
-- Axios
-- Lucide React
-- CSS3
-- JavaScript
+- Validation messages
+- Error handling
+- User feedback
 
 ### Backend
 
-- Node.js
-- Express.js
-- Mongoose
-- CORS
-- dotenv
-- Nodemon
+- RESTful API architecture
+- Express.js routing
+- MongoDB integration
+- Mongoose database models
+- Input validation
+- Error handling middleware
+- CORS configuration
+- API health monitoring endpoint
 
-### Database
+---
 
-- MongoDB Atlas
+## Technology Stack
 
-### Development and Testing Tools
+| Technology | Purpose |
+|------------|---------|
+| React.js | Frontend user interface |
+| Vite | Frontend development and build |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | Database |
+| MongoDB Atlas | Cloud database hosting |
+| Mongoose | Database schema and operations |
+| Axios | Frontend API requests |
+| Postman | API testing |
+| GitHub Pages | Frontend deployment |
+| Render | Backend deployment |
+| GitHub Actions | Automated frontend deployment |
 
-- Visual Studio Code
-- Postman
-- Git
-- GitHub
-- Chrome Developer Tools
+---
+
+## Application Architecture
+
+    React Frontend
+          |
+          | HTTP / REST API
+          |
+    Node.js + Express Backend
+          |
+          | Mongoose
+          |
+    MongoDB Atlas
+
+The React frontend communicates with the Express backend
+using HTTP requests.
+
+The backend processes requests, validates employee
+information and performs database operations through
+Mongoose.
+
+MongoDB Atlas provides persistent cloud database storage.
+
+---
 
 ## Project Structure
 
-```text
-employee-management/
-|
-|-- backend/
-|   |-- src/
-|   |   |-- config/
-|   |   |   `-- db.js
-|   |   |-- controllers/
-|   |   |   `-- employeeController.js
-|   |   |-- middleware/
-|   |   |   `-- errorMiddleware.js
-|   |   |-- models/
-|   |   |   `-- Employee.js
-|   |   |-- routes/
-|   |   |   `-- employeeRoutes.js
-|   |   `-- server.js
-|   |-- package.json
-|   `-- package-lock.json
-|
-|-- frontend/
-|   |-- src/
-|   |   |-- components/
-|   |   |   |-- Sidebar.jsx
-|   |   |   |-- Navbar.jsx
-|   |   |   |-- SearchBar.jsx
-|   |   |   |-- EmployeeTable.jsx
-|   |   |   |-- EmployeeForm.jsx
-|   |   |   `-- ConfirmDialog.jsx
-|   |   |-- pages/
-|   |   |   |-- Dashboard.jsx
-|   |   |   |-- Employees.jsx
-|   |   |   `-- AddEmployee.jsx
-|   |   |-- services/
-|   |   |   `-- employeeService.js
-|   |   |-- styles/
-|   |   |   |-- index.css
-|   |   |   |-- App.css
-|   |   |   `-- components.css
-|   |   |-- App.jsx
-|   |   `-- main.jsx
-|   |-- index.html
-|   |-- package.json
-|   `-- package-lock.json
-|
-|-- postman/
-|   `-- employee-management-api.json
-|
-|-- screenshots/
-`-- README.md
-```
+    employee-management/
+    |
+    |-- backend/
+    |   |-- src/
+    |   |   |-- Database configuration
+    |   |   |-- Controllers
+    |   |   |-- Models
+    |   |   |-- Routes
+    |   |   |-- Middleware
+    |   |   `-- server.js
+    |   |-- package.json
+    |   `-- package-lock.json
+    |
+    |-- frontend/
+    |   |-- public/
+    |   |-- src/
+    |   |   |-- Components
+    |   |   |-- Services
+    |   |   |-- Styles
+    |   |   `-- Application files
+    |   |-- index.html
+    |   |-- vite.config.js
+    |   |-- package.json
+    |   `-- package-lock.json
+    |
+    `-- README.md
 
-## System Architecture
+The directory descriptions above summarize the main
+application modules.
 
-```text
-React Frontend
-      |
-      | HTTP Requests (Axios)
-      |
-Express REST API
-      |
-Employee Routes
-      |
-Employee Controller
-      |
-Mongoose Model
-      |
-MongoDB Atlas
-```
-
-The application follows a client-server architecture with separate frontend and backend layers. The backend handles database operations, validation, API requests, and centralized error handling.
+---
 
 ## Database Schema
 
-Collection: `employees`
+The employee database schema is defined using Mongoose
+models in the backend source code.
 
-| Field | Data Type | Validation |
-|---|---|---|
-| _id | ObjectId | Automatically generated |
-| name | String | Required, 2-100 characters |
-| department | String | Required, maximum 100 characters |
-| role | String | Required, maximum 100 characters |
-| salary | Number | Required, non-negative |
-| joinDate | Date | Required, valid date |
-| createdAt | Date | Automatically generated |
-| updatedAt | Date | Automatically updated |
+Employee records contain the information required by
+the employee management forms.
 
-The schema is defined using Mongoose in:
+MongoDB automatically generates a unique ObjectId for
+each employee document.
 
-`backend/src/models/Employee.js`
+The Mongoose model files provide the authoritative field
+definitions, validation rules and schema configuration.
 
-MongoDB indexes are defined for employee name and department.
+---
 
-## REST API Endpoints
+## REST API Documentation
 
-Base URL:
+### Base URL — Local Development
 
-`http://localhost:5000/api`
+    http://localhost:5000/api
+
+### Base URL — Production
+
+    https://staffhub-backend-v0qm.onrender.com/api
+
+### API Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
-| GET | /health | Check server and database health |
-| GET | /employees | Retrieve all employees |
-| GET | /employees/:id | Retrieve an employee by ID |
-| POST | /employees | Create a new employee |
-| PUT | /employees/:id | Update an employee |
-| DELETE | /employees/:id | Delete an employee |
+|--------|----------|-------------|
+| GET | /api/health | Check API and server availability |
+| GET | /api/employees | Retrieve employee records |
+| GET | /api/employees/:id | Retrieve a specific employee |
+| POST | /api/employees | Create an employee |
+| PUT | /api/employees/:id | Update an employee |
+| DELETE | /api/employees/:id | Delete an employee |
 
-### Search, Filter and Sort
-
-Search employees:
-
-```http
-GET /api/employees?search=Rahul
-```
-
-Filter by department:
-
-```http
-GET /api/employees?department=Engineering
-```
-
-Sort by salary:
-
-```http
-GET /api/employees?sortBy=salary&order=desc
-```
-
-Combined query:
-
-```http
-GET /api/employees?department=Engineering&sortBy=salary&order=asc
-```
-
-Supported sorting fields:
-
-- name
-- department
-- role
-- salary
-- joinDate
-- createdAt
-- updatedAt
-
-### Sample POST Request
-
-```json
-{
-  "name": "Rahul Sharma",
-  "department": "Engineering",
-  "role": "Software Developer",
-  "salary": 45000,
-  "joinDate": "2026-06-15"
-}
-```
-
-### HTTP Status Codes
+### Common HTTP Status Codes
 
 | Status Code | Description |
-|---|---|
+|-------------|-------------|
 | 200 | Successful request |
-| 201 | Employee created successfully |
-| 400 | Invalid request or validation error |
+| 201 | Resource created |
+| 400 | Invalid request |
 | 404 | Resource not found |
-| 409 | Duplicate resource conflict |
 | 500 | Internal server error |
-| 503 | Database service unavailable |
+
+---
 
 ## Installation and Setup
 
 ### Prerequisites
 
-- Node.js compatible with the installed Vite version
+- Node.js 22 or a compatible newer version
 - npm
 - Git
 - MongoDB Atlas account
-- Postman (optional, for API testing)
+- Postman (optional)
 
-### 1. Clone the Repository
+### Step 1 — Clone the Repository
 
-Clone this Week 2 assignment repository using its GitHub clone URL.
+    git clone https://github.com/kanav2401/week2-assignment.git
+    cd week2-assignment/employee-management
 
-Navigate to the project:
+### Step 2 — Backend Setup
 
-```bash
-cd week2-assignment/employee-management
-```
+    cd backend
+    npm ci
 
-### 2. Backend Setup
+### Step 3 — Configure Backend Environment
 
-```bash
-cd backend
-npm install
-```
+Create a .env file inside the backend directory.
 
-Create a `.env` file inside the backend directory.
+    PORT=5000
+    NODE_ENV=development
+    MONGO_URI=mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/DATABASE_NAME?retryWrites=true&w=majority
+    CLIENT_URL=http://localhost:5173
 
-```env
-PORT=5000
-MONGO_URI=your_mongodb_atlas_connection_string
-NODE_ENV=development
-CLIENT_URL=http://localhost:5173
-```
+Replace USERNAME, PASSWORD, CLUSTER and DATABASE_NAME
+with your own MongoDB Atlas configuration.
 
-Replace the placeholder MongoDB URI with your own valid connection string.
+Ensure that the MongoDB database user has the required
+permissions and that the development IP address is
+allowed in MongoDB Atlas Network Access.
 
-Configure a database user and allow your current IP address in MongoDB Atlas Network Access.
+### Step 4 — Start Backend
 
-Start the backend server:
-
-```bash
-npm run dev
-```
+    npm run dev
 
 Backend URL:
 
-http://localhost:5000
+    http://localhost:5000
 
-Health check:
+Health Check:
 
-http://localhost:5000/api/health
+    http://localhost:5000/api/health
 
-### 3. Frontend Setup
+### Step 5 — Frontend Setup
 
-Open a separate terminal from the employee-management directory.
+Open another terminal from the employee-management
+directory.
 
-```bash
-cd frontend
-npm install
-```
+    cd frontend
+    npm ci
 
-Create a `.env` file inside the frontend directory.
+### Step 6 — Configure Frontend Environment
 
-```env
-VITE_API_URL=http://localhost:5000/api
-```
+Create a .env file inside the frontend directory.
 
-Start the frontend:
+    VITE_API_URL=http://localhost:5000/api
 
-```bash
-npm run dev
-```
+### Step 7 — Start Frontend
 
-Open the application:
+    npm run dev
 
-http://localhost:5173
+Frontend URL:
 
-Keep both frontend and backend servers running.
+    http://localhost:5173
 
-## Application Pages
-
-| Route | Description |
-|---|---|
-| / | Workforce dashboard |
-| /employees | Employee directory |
-| /employees/add | Add employee form |
-| /employees/edit/:id | Edit employee form |
-
-## API Testing with Postman
-
-The Postman collection is available in the `postman` directory.
-
-To test the APIs:
-
-1. Start the backend server.
-2. Open Postman.
-3. Import `employee-management-api.json`.
-4. Execute the Create Employee request.
-5. Copy the generated employee ID.
-6. Replace any saved employee IDs in the GET, PUT and DELETE requests with the newly generated ID.
-7. Execute the remaining requests.
-
-Test scenarios include:
-
-- Create employee
-- Retrieve all employees
-- Retrieve employee by ID
-- Update employee
-- Search employees
-- Filter employees
-- Sort employees
-- Invalid input validation
-- Delete employee
-- Verify deleted employee returns 404
-
-## Application Screenshots
-
-### Dashboard
-
-![Dashboard](screenshots/01-dashboard.png)
-
-### Add Employee Form
-
-![Add Employee](screenshots/02-add-employee-form.png)
-
-### Employee Created Successfully
-
-![Employee Created](screenshots/03-employee-added-successfully.png)
-
-### Employee Directory
-
-![Employee Directory](screenshots/04-employee-directory.png)
-
-### Edit Employee
-
-![Edit Employee](screenshots/05-edit-employee-form.png)
-
-### Employee Updated Successfully
-
-![Employee Updated](screenshots/06-employee-updated-successfully.png)
-
-### Search Functionality
-
-![Search Employees](screenshots/07-search-employees.png)
-
-### Department Filtering
-
-![Department Filter](screenshots/08-department-filter.png)
-
-### Salary Sorting
-
-![Salary Sorting](screenshots/09-salary-sorting.png)
-
-### Delete Confirmation
-
-![Delete Confirmation](screenshots/10-delete-confirmation.png)
-
-### Employee Deleted Successfully
-
-![Employee Deleted](screenshots/11-employee-deleted-successfully.png)
-
-### Form Validation
-
-![Form Validation](screenshots/12-form-validation.png)
-
-### Mobile Dashboard
-
-![Mobile Dashboard](screenshots/13-mobile-dashboard.png)
-
-### Mobile Employee Directory
-
-![Mobile Employee Directory](screenshots/14-mobile-employee-directory.png)
-
-### Mobile Add Employee Form
-
-![Mobile Add Employee](screenshots/15-mobile-add-employee.png)
-
-## Functional Testing
-
-| Test Case | Status |
-|---|---|
-| Dashboard statistics | Passed |
-| Create employee | Passed |
-| Retrieve employee records | Passed |
-| Update employee | Passed |
-| Delete confirmation | Passed |
-| Delete employee | Passed |
-| Search functionality | Passed |
-| Department filtering | Passed |
-| Sorting functionality | Passed |
-| Form validation | Passed |
-| Database persistence | Passed |
-| Mobile responsiveness | Passed |
-| Production compilation | Passed |
+---
 
 ## Production Build
 
-Navigate to the frontend directory:
+From the frontend directory:
 
-```bash
-npm run build
-```
+    npm run build
 
-Preview the production build:
+The production build is generated inside the dist directory.
 
-```bash
-npm run preview -- --port 5173 --strictPort
-```
+The GitHub Actions workflow builds the frontend using
+the production API URL:
 
-The development server must be stopped before starting the preview on the same port.
+    VITE_API_URL=https://staffhub-backend-v0qm.onrender.com/api
 
-### Build Results
+---
 
-| Metric | Result |
-|---|---|
-| Build status | Successful |
-| Build time | 1.14 seconds |
-| Modules transformed | 2226 |
-| CSS bundle | 42.48 kB |
-| JavaScript bundle | 369.56 kB |
-| Gzipped CSS | 7.83 kB |
-| Gzipped JavaScript | 116.68 kB |
+## Deployment
 
-## Security and Validation
+### Frontend
 
-- Database credentials stored in environment variables
-- Environment files excluded from version control
-- Server-side field validation
-- Client-side form validation
-- MongoDB ObjectId validation
-- Allowed-field filtering for API requests
-- Centralized error-handling middleware
-- Configured CORS origin
-- Delete confirmation before destructive operations
+The React frontend is deployed using GitHub Pages.
 
-This project is a local internship demonstration. Authentication and authorization are not implemented in this task. These features must be added before exposing employee records through a public deployment.
+Live URL:
+
+https://kanav2401.github.io/week2-assignment/employee-management/
+
+### Backend
+
+The Express backend is deployed as a Render Web Service.
+
+Live URL:
+
+https://staffhub-backend-v0qm.onrender.com/
+
+### Render Configuration
+
+| Setting | Value |
+|---------|-------|
+| Root Directory | employee-management/backend |
+| Build Command | npm install |
+| Start Command | npm start |
+| Environment | Node.js |
+| Branch | main |
+
+### Production Backend Environment
+
+    NODE_ENV=production
+    PORT=10000
+    MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+    CLIENT_URL=https://kanav2401.github.io
+
+The production MongoDB connection string is stored
+securely in Render environment variables.
+
+### Database
+
+MongoDB Atlas is used for cloud database storage.
+
+---
+
+## API Testing
+
+The REST API can be tested using Postman.
+
+Test cases include:
+
+| Operation | Test |
+|-----------|------|
+| Create | Add a valid employee |
+| Read | Retrieve all employees |
+| Read by ID | Retrieve an existing employee |
+| Update | Modify employee information |
+| Delete | Remove an employee |
+| Validation | Submit invalid employee information |
+| Error Handling | Request a nonexistent employee |
+
+The Postman collection is included with the project
+assignment resources.
+
+---
+
+## Screenshots
+
+Project screenshots demonstrate:
+
+- Employee dashboard
+- Employee list
+- Add employee form
+- Employee creation
+- Employee editing
+- Employee update
+- Employee deletion
+- Search and sorting
+- API testing
+- Database integration
+
+---
+
+## Security and Demo Usage
+
+- Environment variables are excluded from GitHub.
+- Database credentials are stored on the backend.
+- CORS controls permitted browser origins.
+- Input validation is implemented for employee records.
+- Error handling is implemented for API requests.
+
+This project is an educational CRUD demonstration.
+
+The public employee management API is not intended
+to provide production-grade access control.
+
+Use fictional employee records only. Do not store
+real employee information or confidential data.
+
+---
 
 ## Learning Outcomes
 
-- Developing full-stack MERN applications
-- Designing RESTful APIs
-- Performing CRUD operations
-- Integrating MongoDB Atlas
-- Creating reusable React components
-- Implementing client-side routing
-- Managing asynchronous API requests
-- Handling loading and error states
-- Implementing search, filtering and sorting
-- Designing responsive user interfaces
-- Testing APIs using Postman
-- Creating production builds
-- Maintaining projects using Git and GitHub
+- React component development
+- REST API development
+- MERN stack integration
+- MongoDB schema design
+- CRUD operations
+- Frontend and backend communication
+- Environment variable configuration
+- API testing using Postman
+- Error handling
+- Cloud deployment
+- GitHub Actions workflows
 
-## Future Enhancements
+---
 
-- JWT authentication
-- Role-based access control
-- Employee profile pictures
-- Pagination
-- CSV and Excel export
-- Attendance management
-- Leave management
-- Payroll management
-- Advanced workforce analytics
+## Project Status
+
+- Frontend Development: Completed
+- Backend Development: Completed
+- Database Integration: Completed
+- CRUD Operations: Completed
+- Frontend Deployment: Completed
+- Backend Deployment: Completed
+
+---
 
 ## Developer
 
 **Kanav Sharma**
 
-B.Tech - Computer Science and Engineering
+B.Tech — Computer Science and Engineering
 
-Punjabi University, Patiala
-
-GitHub: [kanav2401](https://github.com/kanav2401)
-
-## Internship Information
-
-- Domain: Full Stack Development
-- Organization: WeIntern
-- Week: 2
-- Task: 2
-- Project: StaffHub - Employee Management System
+[GitHub Profile](https://github.com/kanav2401)
 
 ---
 
-Developed as part of the Full Stack Development Internship.
+Developed as Task 2 of the WeIntern Full Stack Development
+Internship — Week 2.
+
+Copyright © 2026 Kanav Sharma.

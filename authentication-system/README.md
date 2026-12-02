@@ -1,961 +1,743 @@
+# SecureAuth — Secure Authentication System
 
-# 🛡️ SecureAuth — Authentication System
+## Task 3 | Week 2 | Full Stack Development Internship
 
-![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-API-000000?logo=express)
-![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-Authentication-000000?logo=jsonwebtokens)
-![Postman](https://img.shields.io/badge/Postman-API_Testing-FF6C37?logo=postman&logoColor=white)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
-
-## 📌 Project Overview
-
-SecureAuth is a full-stack user authentication and session management system developed using the MERN stack as part of the Full Stack Development Internship — Week 2, Task 3.
-
-The application provides secure user registration, login, protected dashboard access, user profile management, authentication token refresh and server-side session invalidation.
-
-SecureAuth implements multiple layers of security, including bcrypt password hashing, JWT authentication, HttpOnly cookies, CSRF protection, input validation, rate limiting and refresh token rotation.
-
-The application features a modern, responsive and user-friendly interface designed for desktop, tablet and mobile devices.
+**Developed by:** Kanav Sharma  
+**Internship:** WeIntern
 
 ---
 
-## 🎯 Project Objectives
+## Live Demo
 
-- Develop a complete full-stack authentication system.
-- Implement secure user registration and login.
-- Protect passwords using bcrypt hashing.
+- [Launch SecureAuth](https://secureauth-3wbz.onrender.com/)
+- [Project Showcase](https://kanav2401.github.io/week2-assignment/authentication-system/)
+- [Backend API](https://secureauth-3wbz.onrender.com/api)
+- [API Health Check](https://secureauth-3wbz.onrender.com/api/health)
+- [Source Code](https://github.com/kanav2401/week2-assignment/tree/main/authentication-system)
+- [All Week 2 Projects](https://kanav2401.github.io/week2-assignment/)
+
+> SecureAuth is hosted on Render's free tier.
+> The first request after inactivity may take a minute
+> or longer.
+
+---
+
+## Project Overview
+
+SecureAuth is a full-stack MERN authentication system
+designed to demonstrate secure user registration, login,
+authorization and session management.
+
+The application implements password hashing, JWT-based
+authentication, HttpOnly cookies, protected routes,
+refresh token rotation, server-side session revocation,
+CSRF protection and rate limiting.
+
+The frontend and backend are deployed together on Render
+to support same-origin cookie-based authentication.
+
+MongoDB Atlas provides persistent storage for user
+accounts and authentication sessions.
+
+---
+
+## Project Objectives
+
+- Implement user registration and login.
+- Validate and sanitize user inputs.
+- Store passwords securely using bcrypt hashing.
 - Implement JWT-based authentication.
-- Store authentication tokens using HttpOnly cookies.
-- Restrict unauthorized access to protected resources.
-- Maintain server-side authentication sessions.
-- Implement secure logout and session revocation.
-- Validate and sanitize user input.
-- Protect state-changing requests against CSRF attacks.
-- Test REST API endpoints using Postman.
-- Create a responsive and professional user interface.
+- Protect authenticated application routes.
+- Manage access and refresh tokens.
+- Maintain persistent user sessions.
+- Implement logout and session invalidation.
+- Demonstrate authentication security practices.
+- Deploy a complete full-stack authentication application.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### User Authentication
+### User Registration
 
-- User registration with username, email and password.
-- Secure email and password login.
-- Password confirmation validation.
-- Password visibility toggle.
-- Real-time password strength indicator.
-- Duplicate username and email prevention.
-- Persistent authentication across browser refreshes.
-- Automatic access token refresh.
-- Secure logout functionality.
+- Username registration
+- Email registration
+- Password validation
+- Confirm password validation
+- Password strength feedback
+- Duplicate username prevention
+- Duplicate email prevention
 
-### User Dashboard
+### User Login
 
-- Personalized welcome section.
-- Account status overview.
-- Account age information.
-- Active session statistics.
-- Current session information.
-- Session expiration countdown.
-- Manual authentication token refresh.
-- Active sessions table.
-- Security configuration overview.
+- Database-backed credential verification
+- Password verification using bcrypt
+- JWT access token generation
+- JWT refresh token generation
+- Invalid credential handling
+- Login rate limiting
 
-### User Profile
+### Authentication
 
-- Personal account information.
-- Username and email display.
-- Account creation date.
-- Last login information.
-- Account identifier copying.
-- Current session information.
-- Profile information refresh.
-- Security information.
-- Secure logout.
+- JWT access tokens
+- JWT refresh tokens
+- HttpOnly cookies
+- Automatic token refresh
+- Refresh token rotation
+- Persistent login sessions
+- Session expiration
 
-### Security Features
+### Authorization
 
-- bcrypt password hashing.
-- JWT access and refresh tokens.
-- HttpOnly cookie-based authentication.
-- SHA-256 refresh token hashing.
-- Refresh token rotation.
-- Server-side session verification.
-- Session revocation during logout.
-- Signed CSRF token verification.
-- Request origin validation.
-- API rate limiting.
-- Server-side input validation.
-- Restricted CORS configuration.
-- Helmet security headers.
-- Environment-based secret management.
-- Automatic expired session cleanup.
+- Protected dashboard
+- Protected profile page
+- Authentication middleware
+- Server-side session validation
+- Unauthorized request handling
+- Guest-only authentication routes
+
+### Session Management
+
+- Server-side session storage
+- Refresh token hashing
+- Session expiration
+- Session revocation
+- Logout invalidation
+- Authentication cookie removal
+
+### Security
+
+- Bcrypt password hashing
+- CSRF token validation
+- HttpOnly authentication cookies
+- Secure cookies in production
+- SameSite cookie configuration
+- CORS configuration
+- Helmet security headers
+- Input validation
+- Rate limiting
+- Environment-based secret management
 
 ### User Interface
 
-- Modern landing page.
-- Responsive navigation bar.
-- Registration and login interfaces.
-- Protected dashboard.
-- User profile page.
-- Loading indicators.
-- Success and error notifications.
-- Custom 404 error page.
-- Responsive layouts.
+- Home page
+- Registration page
+- Login page
+- User dashboard
+- Profile page
+- Responsive navigation
+- Password visibility controls
+- Loading indicators
+- Error and success messages
+- Not Found page
 
 ---
 
-## 🛠️ Technology Stack
-
-### Frontend
+## Technology Stack
 
 | Technology | Purpose |
-|---|---|
-| React.js | User interface development |
-| Vite | Frontend development and build tool |
-| React Router DOM | Client-side routing |
-| Axios | HTTP requests and interceptors |
-| Context API | Global authentication state |
-| Lucide React | Application icons |
-| CSS3 | Styling and responsive layouts |
-
-### Backend
-
-| Technology | Purpose |
-|---|---|
-| Node.js | JavaScript runtime |
-| Express.js | REST API framework |
-| Mongoose | MongoDB object modeling |
-| bcrypt | Password hashing |
-| jsonwebtoken | JWT generation and verification |
-| cookie-parser | Cookie processing |
-| express-validator | Input validation |
-| express-rate-limit | API rate limiting |
-| Helmet | HTTP security headers |
-| CORS | Cross-origin request configuration |
-| dotenv | Environment variable management |
-| Node.js Crypto | Token hashing and CSRF signing |
-| Nodemon | Development server monitoring |
-
-### Database and Development Tools
-
-| Technology | Purpose |
-|---|---|
+|------------|---------|
+| React.js | Frontend development |
+| Vite | Development server and production build |
+| React Router | Client-side routing |
+| Axios | API communication |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | Database |
 | MongoDB Atlas | Cloud database |
+| Mongoose | Database models |
+| JWT | Token-based authentication |
+| Bcrypt | Password hashing |
+| Cookie Parser | Cookie processing |
+| Helmet | Security headers |
+| Express Validator | Input validation |
+| Express Rate Limit | Request rate limiting |
 | Postman | API testing |
-| Git | Version control |
+| Render | Full-stack deployment |
 | GitHub | Source code hosting |
-| Visual Studio Code | Development environment |
-| npm | Package management |
 
 ---
 
-## 🏗️ System Architecture
+## Application Architecture
 
-SecureAuth follows a layered client-server architecture.
+    React Frontend
+          |
+          | Same-Origin REST API
+          | HttpOnly Cookies
+          |
+    Node.js + Express Backend
+          |
+          | Authentication Middleware
+          | JWT Verification
+          | CSRF Validation
+          | Session Management
+          |
+    MongoDB Atlas
+          |
+          |-- User Documents
+          `-- Session Documents
 
-```mermaid
-flowchart TD
-    A[React Frontend] --> B[Axios API Client]
-    B --> C[Express REST API]
-    C --> D[Security Middleware]
-    D --> E[Authentication Routes]
-    D --> F[Protected Dashboard Routes]
-    E --> G[Authentication Controller]
-    F --> H[Dashboard Controller]
-    G --> I[User Model]
-    G --> J[Session Model]
-    H --> I
-    H --> J
-    I --> K[(MongoDB Atlas)]
-    J --> K
-```
+In production, Express serves the React production build
+and handles REST API requests from the same domain.
 
-The frontend manages user interaction and authentication state.
-
-The backend handles authentication, authorization, validation, token generation, session verification and database operations.
-
----
-
-## 🔐 Authentication Workflow
-
-```mermaid
-flowchart TD
-    A[User Registration] --> B[Validate Input]
-    B --> C[Hash Password Using bcrypt]
-    C --> D[Store User in MongoDB]
-    D --> E[User Login]
-    E --> F[Verify Credentials]
-    F --> G{Credentials Valid?}
-    G -->|No| H[Return Authentication Error]
-    G -->|Yes| I[Create Server-Side Session]
-    I --> J[Generate Access and Refresh Tokens]
-    J --> K[Set HttpOnly Cookies]
-    K --> L[Access Protected Dashboard]
-    L --> M{Access Token Expired?}
-    M -->|No| L
-    M -->|Yes| N[Refresh Authentication Tokens]
-    N --> O{Refresh Session Valid?}
-    O -->|Yes| L
-    O -->|No| P[Redirect to Login]
-    L --> Q[User Logout]
-    Q --> R[Revoke Session]
-    R --> S[Clear Authentication Cookies]
-    S --> P
-```
+This architecture avoids unnecessary cross-origin
+authentication complications.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
-```text
-authentication-system/
-│
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── db.js
-│   │   │
-│   │   ├── controllers/
-│   │   │   ├── authController.js
-│   │   │   └── dashboardController.js
-│   │   │
-│   │   ├── middleware/
-│   │   │   ├── authMiddleware.js
-│   │   │   ├── csrfMiddleware.js
-│   │   │   ├── errorMiddleware.js
-│   │   │   ├── rateLimitMiddleware.js
-│   │   │   └── validateMiddleware.js
-│   │   │
-│   │   ├── models/
-│   │   │   ├── User.js
-│   │   │   └── Session.js
-│   │   │
-│   │   ├── routes/
-│   │   │   ├── authRoutes.js
-│   │   │   └── dashboardRoutes.js
-│   │   │
-│   │   ├── utils/
-│   │   │   ├── cookieOptions.js
-│   │   │   ├── generateTokens.js
-│   │   │   └── hashToken.js
-│   │   │
-│   │   ├── validators/
-│   │   │   └── authValidator.js
-│   │   │
-│   │   └── server.js
-│   │
-│   ├── package.json
-│   └── package-lock.json
-│
-├── frontend/
-│   ├── public/
-│   │   └── secureauth.svg
-│   │
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Alert.jsx
-│   │   │   ├── AuthLayout.jsx
-│   │   │   ├── Footer.jsx
-│   │   │   ├── LoadingSpinner.jsx
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── PasswordInput.jsx
-│   │   │   ├── PasswordStrength.jsx
-│   │   │   ├── ProtectedRoute.jsx
-│   │   │   └── PublicRoute.jsx
-│   │   │
-│   │   ├── context/
-│   │   │   └── AuthContext.jsx
-│   │   │
-│   │   ├── hooks/
-│   │   │   └── useAuth.js
-│   │   │
-│   │   ├── pages/
-│   │   │   ├── Home.jsx
-│   │   │   ├── Register.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── Profile.jsx
-│   │   │   └── NotFound.jsx
-│   │   │
-│   │   ├── services/
-│   │   │   ├── api.js
-│   │   │   └── authService.js
-│   │   │
-│   │   ├── styles/
-│   │   │   ├── index.css
-│   │   │   ├── App.css
-│   │   │   ├── auth.css
-│   │   │   └── dashboard.css
-│   │   │
-│   │   ├── utils/
-│   │   │   └── validation.js
-│   │   │
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   │
-│   ├── index.html
-│   ├── vite.config.js
-│   ├── package.json
-│   └── package-lock.json
-│
-├── docs/
-│   ├── API-DOCUMENTATION.md
-│   └── SECURITY.md
-│
-├── postman/
-│   └── authentication-api.json
-│
-├── screenshots/
-│
-└── README.md
-```
-
-Local environment files are intentionally excluded from version control.
+    authentication-system/
+    |
+    |-- backend/
+    |   |-- src/
+    |   |   |-- config/
+    |   |   |-- controllers/
+    |   |   |-- middleware/
+    |   |   |-- models/
+    |   |   |-- routes/
+    |   |   |-- utils/
+    |   |   `-- server.js
+    |   |-- package.json
+    |   `-- package-lock.json
+    |
+    |-- frontend/
+    |   |-- public/
+    |   |-- src/
+    |   |   |-- Components
+    |   |   |-- Authentication context
+    |   |   |-- Pages
+    |   |   |-- Services
+    |   |   |-- Styles
+    |   |   `-- Application files
+    |   |-- index.html
+    |   |-- vite.config.js
+    |   |-- package.json
+    |   `-- package-lock.json
+    |
+    |-- docs/
+    |   |-- API-DOCUMENTATION.md
+    |   `-- SECURITY.md
+    |
+    |-- postman/
+    |   `-- authentication-api.json
+    |
+    |-- screenshots/
+    |-- index.html
+    `-- README.md
 
 ---
 
-## ⚙️ Installation and Setup
+## Database Design
+
+### User Model
+
+The User model stores registered account information.
+
+It includes:
+
+- Unique user identifier
+- Username
+- Email address
+- Hashed password
+- Account timestamps
+
+Passwords are hashed using bcrypt before storage.
+
+### Session Model
+
+The Session model manages authentication sessions.
+
+It includes session information such as:
+
+- Associated user
+- Hashed refresh token
+- Session expiration
+- Session revocation information
+
+Database indexes support account uniqueness and
+expiration-based session cleanup.
+
+The Mongoose model files contain the authoritative
+database schema definitions.
+
+---
+
+## Authentication Workflow
+
+### Registration
+
+1. The user submits registration information.
+2. The backend validates the input.
+3. Existing username and email records are checked.
+4. The password is hashed using bcrypt.
+5. The user account is stored in MongoDB.
+
+### Login
+
+1. The user submits login credentials.
+2. The backend retrieves the matching user account.
+3. The submitted password is verified.
+4. Access and refresh tokens are generated.
+5. A server-side session is created.
+6. Authentication cookies are sent to the browser.
+
+### Protected Access
+
+1. The browser sends authentication cookies.
+2. The backend verifies the access token.
+3. The associated session is validated.
+4. Authorized users receive protected resources.
+5. Unauthorized users are denied access.
+
+### Token Refresh
+
+1. The access token expires.
+2. The frontend requests token renewal.
+3. The backend validates the refresh token and session.
+4. Refresh token rotation is performed.
+5. Updated authentication cookies are issued.
+
+### Logout
+
+1. The user requests logout.
+2. The backend revokes the active session.
+3. Authentication cookies are cleared.
+4. The user loses access to protected resources.
+
+---
+
+## REST API Documentation
+
+### Local API Base URL
+
+    http://localhost:5001/api
+
+### Production API Base URL
+
+    https://secureauth-3wbz.onrender.com/api
+
+### Authentication Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api | API information |
+| GET | /api/health | API and database health |
+| GET | /api/auth/csrf | Obtain CSRF token |
+| POST | /api/auth/register | Register a user |
+| POST | /api/auth/login | Authenticate a user |
+| POST | /api/auth/refresh | Refresh authentication tokens |
+| GET | /api/auth/me | Retrieve authenticated user |
+| POST | /api/auth/logout | Revoke session and logout |
+| GET | /api/dashboard | Access protected dashboard |
+
+### Common HTTP Status Codes
+
+| Status Code | Description |
+|-------------|-------------|
+| 200 | Successful request |
+| 201 | Resource created |
+| 400 | Invalid input |
+| 401 | Authentication required or invalid credentials |
+| 403 | Request forbidden |
+| 404 | Resource not found |
+| 409 | Resource conflict |
+| 429 | Too many requests |
+| 500 | Internal server error |
+
+Detailed request formats, response formats and
+authentication requirements are available in the
+API documentation.
+
+[Read API Documentation](./docs/API-DOCUMENTATION.md)
+
+---
+
+## Installation and Setup
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+- Node.js 22 or a compatible newer version
+- npm
+- Git
+- MongoDB Atlas account
+- Postman (optional)
 
-- Node.js compatible with the installed Vite version.
-- npm.
-- Git.
-- MongoDB Atlas account or MongoDB installation.
-- Postman (optional, for API testing).
-- Visual Studio Code or another code editor.
+### Step 1 — Clone the Repository
 
-### Step 1: Clone the Repository
+    git clone https://github.com/kanav2401/week2-assignment.git
+    cd week2-assignment/authentication-system
 
-```bash
-git clone https://github.com/kanav2401/week2-assignment.git
-```
+### Step 2 — Install Backend Dependencies
 
-Navigate to the project:
+    cd backend
+    npm ci
 
-```bash
-cd week2-assignment/authentication-system
-```
+### Step 3 — Configure Backend Environment
 
-### Step 2: Install Backend Dependencies
+Create a .env file inside the backend directory.
 
-```bash
-cd backend
-npm install
-```
+    PORT=5001
+    NODE_ENV=development
 
-### Step 3: Configure Backend Environment Variables
+    MONGO_URI=mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/secureauth_db?retryWrites=true&w=majority
 
-Create a `.env` file inside the backend folder.
+    JWT_ACCESS_SECRET=REPLACE_WITH_ACCESS_SECRET
+    JWT_REFRESH_SECRET=REPLACE_WITH_REFRESH_SECRET
 
-```env
-PORT=5001
-NODE_ENV=development
+    JWT_ACCESS_EXPIRES_IN=15m
+    JWT_REFRESH_EXPIRES_IN=7d
 
-MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+    ACCESS_TOKEN_MAX_AGE=900000
+    REFRESH_TOKEN_MAX_AGE=604800000
 
-JWT_ACCESS_SECRET=YOUR_ACCESS_TOKEN_SECRET
-JWT_REFRESH_SECRET=YOUR_REFRESH_TOKEN_SECRET
+    CLIENT_URL=http://localhost:5174
 
-JWT_ACCESS_EXPIRES_IN=15m
-JWT_REFRESH_EXPIRES_IN=7d
+    BCRYPT_SALT_ROUNDS=12
 
-ACCESS_TOKEN_MAX_AGE=900000
-REFRESH_TOKEN_MAX_AGE=604800000
+    CSRF_SECRET=REPLACE_WITH_CSRF_SECRET
 
-CLIENT_URL=http://localhost:5174
+    RATE_LIMIT_WINDOW_MS=900000
+    RATE_LIMIT_MAX=100
+    LOGIN_RATE_LIMIT_MAX=5
 
-BCRYPT_SALT_ROUNDS=12
+Replace the MongoDB placeholders with your own
+database connection details.
 
-CSRF_SECRET=YOUR_CSRF_SECRET
+### Step 4 — Generate Authentication Secrets
 
-RATE_LIMIT_WINDOW_MS=900000
-RATE_LIMIT_MAX=100
-LOGIN_RATE_LIMIT_MAX=5
-```
+Run the following command:
 
-Replace all placeholder values with valid configuration values.
+    node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 
-Use the `secureauth_db` database in your MongoDB connection string.
-
-Generate secure random secrets using:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
-```
-
-Run this command three separate times to generate independent secrets for:
+Run the command three separate times to generate:
 
 - JWT_ACCESS_SECRET
 - JWT_REFRESH_SECRET
 - CSRF_SECRET
 
-Never share or commit actual environment secrets.
+All three secrets must be different.
 
-### Step 4: Start the Backend Server
+Do not use the placeholder values or expose the generated
+secrets in source code, screenshots or documentation.
 
-```bash
-npm run dev
-```
+### Step 5 — Start Backend
+
+    npm run dev
 
 Backend URL:
 
-```text
-http://localhost:5001
-```
+    http://localhost:5001
 
-API health check:
+Health Check:
 
-```text
-http://localhost:5001/api/health
-```
+    http://localhost:5001/api/health
 
-### Step 5: Install Frontend Dependencies
+### Step 6 — Install Frontend Dependencies
 
-Open another terminal and navigate to the frontend folder.
+Open another terminal from the authentication-system
+directory.
 
-```bash
-cd week2-assignment/authentication-system/frontend
-npm install
-```
+    cd frontend
+    npm ci
 
-### Step 6: Configure Frontend Environment Variables
+### Step 7 — Configure Frontend Environment
 
-Create a `.env` file inside the frontend folder.
+Create a .env file inside the frontend directory.
 
-```env
-VITE_API_URL=http://localhost:5001/api
-VITE_APP_NAME=SecureAuth
-VITE_APP_VERSION=1.0.0
-```
+    VITE_API_URL=http://localhost:5001/api
+    VITE_APP_NAME=SecureAuth
+    VITE_APP_VERSION=1.0.0
 
-Frontend environment variables must not contain private credentials or signing secrets.
+### Step 8 — Start Frontend
 
-### Step 7: Start the Frontend
+    npm run dev
 
-```bash
-npm run dev
-```
+Frontend URL:
 
-Open the application in your browser:
-
-[http://localhost:5174](http://localhost:5174)
+    http://localhost:5174
 
 ---
 
-## 🌐 Application Routes
+## Production Build
 
-| Route | Description | Access |
-|---|---|---|
-| / | Landing page | Public |
-| /register | User registration | Guest only |
-| /login | User login | Guest only |
-| /dashboard | User dashboard | Protected |
-| /profile | User profile | Protected |
-| * | Custom 404 page | Public |
+From the authentication-system directory, execute
+the following commands separately:
 
-Unauthenticated users attempting to access protected pages are redirected to the login page.
+    npm ci --prefix backend
+    npm ci --prefix frontend --include=dev
+    npm run build --prefix frontend
 
-Authenticated users attempting to access guest-only pages are redirected to a protected page.
+The production React build is generated inside:
 
----
+    frontend/dist/
 
-## 🔌 REST API Endpoints
+For production hosting, configure the frontend API URL as:
 
-Base URL:
+    VITE_API_URL=/api
 
-```text
-http://localhost:5001/api
-```
-
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| GET | /health | Server health check | Public |
-| GET | /auth/csrf | Generate CSRF token | Public |
-| POST | /auth/register | Register a new user | Public |
-| POST | /auth/login | Authenticate user | Public |
-| GET | /auth/me | Retrieve authenticated user | Protected |
-| POST | /auth/refresh | Refresh authentication tokens | Valid refresh session |
-| POST | /auth/logout | Revoke current session and clear cookies | CSRF protected |
-| GET | /dashboard | Retrieve dashboard information | Protected |
-
-All POST authentication requests require a valid CSRF cookie and matching X-CSRF-Token header.
-
-For complete endpoint details, request bodies, response examples and status codes, refer to:
-
-[Complete API Documentation](./docs/API-DOCUMENTATION.md)
+Express serves the generated frontend build in
+production mode.
 
 ---
 
-## 🗄️ Database Design
+## Deployment
 
-SecureAuth uses two MongoDB collections.
+SecureAuth is deployed as a single Render Web Service.
 
-### Users Collection
+Both the React frontend and Express backend are served
+from the same domain.
 
-| Field | Data Type | Description |
-|---|---|---|
-| _id | ObjectId | Unique user identifier |
-| username | String | Unique username |
-| email | String | Unique email address |
-| password | String | bcrypt password hash |
-| lastLogin | Date | Last successful login |
-| createdAt | Date | Account creation timestamp |
-| updatedAt | Date | Account update timestamp |
+### Live Application
 
-### Sessions Collection
+https://secureauth-3wbz.onrender.com/
 
-| Field | Data Type | Description |
-|---|---|---|
-| _id | ObjectId | Unique session identifier |
-| userId | ObjectId | Reference to user |
-| refreshTokenHash | String | SHA-256 refresh token hash |
-| expiresAt | Date | Session expiration timestamp |
-| revokedAt | Date | Session revocation timestamp |
-| createdAt | Date | Session creation timestamp |
-| updatedAt | Date | Session update timestamp |
+### Render Configuration
 
-### Entity Relationship Diagram
+| Setting | Value |
+|---------|-------|
+| Service Type | Web Service |
+| Runtime | Node.js |
+| Branch | main |
+| Root Directory | authentication-system |
+| Health Check Path | /api/health |
+| Instance Type | Free |
 
-```mermaid
-erDiagram
-    USERS ||--o{ SESSIONS : has
+### Build Command
 
-    USERS {
-        ObjectId _id PK
-        String username UK
-        String email UK
-        String password
-        Date lastLogin
-        Date createdAt
-        Date updatedAt
-    }
+    npm ci --prefix backend && npm ci --prefix frontend --include=dev && npm run build --prefix frontend
 
-    SESSIONS {
-        ObjectId _id PK
-        ObjectId userId FK
-        String refreshTokenHash
-        Date expiresAt
-        Date revokedAt
-        Date createdAt
-        Date updatedAt
-    }
-```
+### Start Command
 
-A user can have multiple authentication sessions.
+    npm start --prefix backend
 
-Expired session records are automatically removed through MongoDB TTL indexing.
+### Production Environment Variables
+
+    NODE_ENV=production
+    PORT=10000
+
+    MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+
+    JWT_ACCESS_SECRET=YOUR_PRODUCTION_ACCESS_SECRET
+    JWT_REFRESH_SECRET=YOUR_PRODUCTION_REFRESH_SECRET
+
+    JWT_ACCESS_EXPIRES_IN=15m
+    JWT_REFRESH_EXPIRES_IN=7d
+
+    ACCESS_TOKEN_MAX_AGE=900000
+    REFRESH_TOKEN_MAX_AGE=604800000
+
+    CSRF_SECRET=YOUR_PRODUCTION_CSRF_SECRET
+
+    CLIENT_URL=https://secureauth-3wbz.onrender.com
+
+    BCRYPT_SALT_ROUNDS=12
+
+    RATE_LIMIT_WINDOW_MS=900000
+    RATE_LIMIT_MAX=100
+    LOGIN_RATE_LIMIT_MAX=5
+
+    VITE_API_URL=/api
+    VITE_APP_NAME=SecureAuth
+    VITE_APP_VERSION=1.0.0
+
+Production environment variables are configured directly
+in the Render dashboard.
+
+Sensitive credentials are not included in the repository.
 
 ---
 
-## 🔒 Security Implementation
+## Security Implementation
 
 ### Password Hashing
 
-Passwords are hashed using bcrypt with a default cost factor of 12.
-
-Plain-text passwords are not stored in the database.
+Passwords are hashed using bcrypt with configurable
+salt rounds before being stored in MongoDB.
 
 ### JWT Authentication
 
-SecureAuth uses two independently signed authentication tokens.
-
-| Token | Default Lifetime |
-|---|---|
-| Access Token | 15 minutes |
-| Refresh Token | Up to 7 days |
+Short-lived access tokens are used for authenticated
+requests, while refresh tokens support session renewal.
 
 ### HttpOnly Cookies
 
-Authentication tokens are stored in HttpOnly cookies instead of browser local storage.
-
-Cookies use SameSite=Lax and enable the Secure attribute in production.
+Authentication tokens are stored in HttpOnly cookies
+to prevent direct access through client-side JavaScript.
 
 ### CSRF Protection
 
-Signed CSRF tokens are verified using HMAC-SHA256 and matching cookie and request header values.
+CSRF token validation is used for state-changing requests
+to reduce cross-site request forgery risks.
 
-### Refresh Token Rotation
+### Session Revocation
 
-Refresh tokens are hashed before database storage and rotated whenever a valid token refresh request is processed.
-
-### Session Management
-
-Protected API requests require a valid JWT and an active server-side session.
-
-Logout revokes the current identifiable session and clears authentication cookies.
-
-Refreshing tokens does not extend the fixed session expiration date.
+Server-side session validation and revocation support
+logout and authentication invalidation.
 
 ### Rate Limiting
 
-| Operation | Default Limit |
-|---|---|
-| General API requests | 100 per 15 minutes |
-| Registration | 5 per 15 minutes |
-| Failed login attempts | 5 per 15 minutes |
-| Token refresh | 15 per minute |
+API and login rate limiting help reduce excessive
+requests and repeated authentication attempts.
 
-### Additional Security Measures
+### Security Headers
 
-- Server-side input validation.
-- Duplicate account prevention.
-- Restricted CORS configuration.
-- Helmet security headers.
-- Request payload size limits.
-- Centralized error handling.
-- Sensitive field exclusion.
-- Environment-based credential management.
+Helmet is used to configure HTTP security headers.
 
-For detailed security architecture and current limitations, refer to:
+### Environment Security
 
-[Complete Security Documentation](./docs/SECURITY.md)
+Database credentials and authentication secrets are
+stored in environment variables.
 
----
+### Security Limitations
 
-## 🧪 API Testing Using Postman
+SecureAuth is an educational authentication project,
+not an independently audited production identity system.
 
-The project includes a Postman Collection v2.1 with automated response assertions.
+Further security testing, dependency maintenance,
+distributed rate limiting and additional production
+hardening are recommended before commercial use.
 
-[Download Postman Collection](./postman/authentication-api.json)
-
-### Running the Tests
-
-1. Start the backend server.
-2. Open Postman.
-3. Import the authentication-api.json collection.
-4. Set base_url to http://localhost:5001/api.
-5. Configure a fresh test username and email.
-6. Keep automatic cookie handling enabled.
-7. Run the collection requests in order.
-
-### Test Cases
-
-| No. | Test Case | Expected Status |
-|---|---|---|
-| 1 | Server health check | 200 OK |
-| 2 | Generate CSRF token | 200 OK |
-| 3 | Register user | 201 Created |
-| 4 | Duplicate email | 409 Conflict |
-| 5 | Duplicate username | 409 Conflict |
-| 6 | Invalid registration | 400 Bad Request |
-| 7 | Incorrect login | 401 Unauthorized |
-| 8 | Successful login | 200 OK |
-| 9 | Get current user | 200 OK |
-| 10 | Get dashboard | 200 OK |
-| 11 | Refresh tokens | 200 OK |
-| 12 | Missing CSRF token | 403 Forbidden |
-| 13 | Logout | 200 OK |
-| 14 | Dashboard after logout | 401 Unauthorized |
-| 15 | Refresh after logout | 401 Unauthorized |
-
-Negative response codes are intentional for invalid or unauthorized requests.
-
-Use a fresh test account for each complete collection run.
-
-If the registration rate limit is reached, wait for the configured rate-limit window to reset.
-
-The listed status codes represent expected outcomes and should be verified against the running backend.
+[Read Complete Security Documentation](./docs/SECURITY.md)
 
 ---
 
-## 📸 Application Screenshots
+## Postman API Testing
 
-### Home Page
+The project includes a Postman collection for testing
+authentication and protected API endpoints.
 
-![Home Page](./screenshots/01-home-page.png)
+[Download or View Postman Collection](./postman/authentication-api.json)
 
-### User Registration
+### Import Instructions
 
-![Registration Page](./screenshots/02-registration-page.png)
+1. Open Postman.
+2. Select Import.
+3. Select authentication-api.json.
+4. Configure the collection base URL.
+5. Obtain the CSRF token where required.
+6. Execute registration and login requests.
+7. Test authenticated endpoints.
+8. Test token refresh and logout.
 
-### Password Strength Indicator
-
-![Password Strength](./screenshots/03-password-strength.png)
-
-### Registration Success
-
-![Registration Success](./screenshots/04-registration-success.png)
-
-### User Login
-
-![Login Page](./screenshots/05-login-page.png)
-
-### User Dashboard
-
-![Dashboard](./screenshots/06-dashboard.png)
-
-### Session Management
-
-![Session Management](./screenshots/07-session-management.png)
-
-### Security Overview
-
-![Security Overview](./screenshots/08-security-overview.png)
-
-### User Profile
-
-![Profile Page](./screenshots/09-profile-page.png)
-
-### Invalid Login Validation
-
-![Invalid Login](./screenshots/10-invalid-login.png)
-
-### Duplicate Registration Validation
-
-![Duplicate Registration](./screenshots/11-duplicate-registration.png)
-
-### Protected Route Verification
-
-![Protected Route](./screenshots/12-protected-route.png)
-
-### Logout Success
-
-![Logout Success](./screenshots/13-logout-success.png)
-
-### Custom 404 Page
-
-![Page Not Found](./screenshots/14-page-not-found.png)
+Use the appropriate local or production API URL.
 
 ---
 
-## 📱 Mobile Responsiveness
+## Functional Testing Checklist
 
-The application includes responsive layouts for mobile, tablet and desktop devices.
+| Test Case | Expected Result |
+|-----------|-----------------|
+| Valid Registration | Account is created |
+| Duplicate Email | Registration is rejected |
+| Duplicate Username | Registration is rejected |
+| Invalid Registration | Validation error is displayed |
+| Valid Login | Authentication succeeds |
+| Invalid Password | Login is rejected |
+| Protected Dashboard | Authenticated access is allowed |
+| Unauthorized Dashboard | Access is denied |
+| Profile Page | User information is displayed |
+| Page Refresh | Valid session remains authenticated |
+| Token Refresh | Valid session receives renewed tokens |
+| Logout | Current session is revoked |
+| Access After Logout | Protected access is denied |
+| Excessive Login Attempts | Rate limiting is applied |
 
-| Mobile Home | Mobile Registration | Mobile Login |
-|---|---|---|
-| <img src="./screenshots/15-mobile-home.png" width="220" alt="Mobile Home"> | <img src="./screenshots/16-mobile-registration.png" width="220" alt="Mobile Registration"> | <img src="./screenshots/17-mobile-login.png" width="220" alt="Mobile Login"> |
-
-| Mobile Dashboard | Mobile Profile |
-|---|---|
-| <img src="./screenshots/18-mobile-dashboard.png" width="250" alt="Mobile Dashboard"> | <img src="./screenshots/19-mobile-profile.png" width="250" alt="Mobile Profile"> |
-
----
-
-## 🖥️ Backend and API Screenshots
-
-### Backend Server
-
-![Backend Server](./screenshots/20-backend-running.png)
-
-### API Health Check
-
-![API Health Check](./screenshots/21-api-health.png)
-
-### Postman Registration
-
-![Postman Registration](./screenshots/22-postman-registration.png)
-
-### Postman Login
-
-![Postman Login](./screenshots/23-postman-login.png)
-
-### Postman Dashboard
-
-![Postman Dashboard](./screenshots/24-postman-dashboard.png)
-
-### Unauthorized API Access
-
-![Unauthorized API](./screenshots/25-postman-unauthorized.png)
-
-### MongoDB Users Collection
-
-![MongoDB Users](./screenshots/26-mongodb-users.png)
-
-### MongoDB Sessions Collection
-
-![MongoDB Sessions](./screenshots/27-mongodb-sessions.png)
-
-### Production Build
-
-![Production Build](./screenshots/28-production-build.png)
+This table describes expected behavior for functional
+testing and is not a substitute for recorded test results.
 
 ---
 
-## 🚀 Production Build
+## Screenshots
 
-To generate the frontend production build:
+[Screenshots Directory](./screenshots/)
 
-```bash
-cd frontend
-npm run build
-```
+The screenshot documentation demonstrates the
+authentication interface and application functionality.
 
-The optimized application is generated inside the dist folder.
+Screens include:
 
-To preview the production build locally:
-
-```bash
-npx vite preview --port 5174 --strictPort
-```
-
-Open:
-
-```text
-http://localhost:5174
-```
-
-The backend must remain running for authentication functionality.
-
-A local production preview does not represent a publicly deployed production environment.
-
-Before public deployment, configure HTTPS, production environment variables, appropriate cookie settings and database access restrictions.
+- Home Page
+- Registration Page
+- Login Page
+- Dashboard
+- Profile Page
+- Authentication feedback
+- Responsive interface
 
 ---
 
-## 🎥 Project Demonstration
+## Documentation
 
-The project demonstration covers:
-
-- Application landing page.
-- User registration.
-- Password validation.
-- User login.
-- Protected dashboard access.
-- Session management.
-- User profile.
-- Authentication token refresh.
-- Secure logout.
-- Unauthorized access prevention.
-- API testing.
-- MongoDB database verification.
-
-The demonstration video is intended to accompany the internship submission.
+| Resource | Link |
+|----------|------|
+| Project README | [README.md](./README.md) |
+| API Documentation | [API Documentation](./docs/API-DOCUMENTATION.md) |
+| Security Documentation | [Security Notes](./docs/SECURITY.md) |
+| Postman Collection | [API Collection](./postman/authentication-api.json) |
+| Screenshots | [Screenshots](./screenshots/) |
+| Project Showcase | [View Showcase](https://kanav2401.github.io/week2-assignment/authentication-system/) |
 
 ---
 
-## 📚 Project Documentation
+## Learning Outcomes
 
-| Document | Description |
-|---|---|
-| [API Documentation](./docs/API-DOCUMENTATION.md) | REST API endpoints, request bodies and responses |
-| [Security Documentation](./docs/SECURITY.md) | Authentication architecture and security mechanisms |
-| [Postman Collection](./postman/authentication-api.json) | Automated API testing collection |
-| [Screenshots](./screenshots/) | Application and testing screenshots |
-
----
-
-## 📖 Learning Outcomes
-
-Through the development of SecureAuth, the following concepts were implemented and explored:
-
-- Full-stack MERN application development.
-- REST API architecture.
-- React Context API.
-- React Router protected routes.
-- Axios request and response interceptors.
-- JWT authentication.
-- Access and refresh token management.
-- HttpOnly cookie handling.
-- Password hashing.
-- CSRF protection.
-- Session-based authentication verification.
-- MongoDB schema design.
-- Database indexing.
-- Server-side validation.
-- API rate limiting.
-- Centralized error handling.
-- Responsive frontend development.
-- Postman API testing.
-- Environment variable management.
-- Git and GitHub version control.
-- Technical project documentation.
+- Full-stack MERN application development
+- User authentication and authorization
+- Password hashing using bcrypt
+- JWT access and refresh tokens
+- HttpOnly cookie authentication
+- Protected frontend and backend routes
+- Session management
+- Refresh token rotation
+- CSRF protection
+- Rate limiting
+- REST API testing
+- MongoDB database integration
+- Environment variable management
+- Same-origin full-stack deployment
+- Cloud hosting using Render
 
 ---
 
-## ⚠️ Current Limitations
+## Demo Usage Notice
 
-SecureAuth is an educational authentication project and has not undergone a formal security audit.
+This project was developed for educational and internship
+demonstration purposes.
 
-The current version does not include:
+When testing the live application:
 
-- Email verification.
-- Forgot password functionality.
-- Multi-factor authentication.
-- Social login.
-- Distributed rate-limit storage.
-- Persistent authentication audit logs.
-- Individual remote session revocation.
-- Complete multi-tab refresh coordination.
-
-Additional security review and infrastructure configuration are required before using the application for sensitive production workloads.
+- Use fictional account information.
+- Use a unique demonstration password.
+- Do not reuse personal or professional passwords.
+- Do not enter sensitive personal information.
 
 ---
 
-## 🔮 Future Enhancements
+## Project Status
 
-- Email verification using OTP.
-- Forgot and reset password functionality.
-- Two-factor authentication.
-- Google and GitHub OAuth integration.
-- Device management.
-- Logout from all devices.
-- Redis-based rate limiting.
-- Authentication activity logs.
-- Suspicious login detection.
-- Session-bound CSRF protection.
-- Automated integration testing.
-- Docker containerization.
-- CI/CD pipeline integration.
-- Cloud deployment.
+- Frontend Development: Completed
+- Backend Development: Completed
+- Database Integration: Completed
+- Authentication Implementation: Completed
+- Session Management: Completed
+- Full Stack Deployment: Completed
 
 ---
 
-## 👨‍💻 Developer
+## Developer
 
 **Kanav Sharma**
 
 B.Tech — Computer Science and Engineering
 
-Punjabi University, Patiala
+[GitHub Profile](https://github.com/kanav2401)
 
-**GitHub:** [kanav2401](https://github.com/kanav2401)
-
-**Project:** SecureAuth Authentication System
-
-**Internship Domain:** Full Stack Development
-
-**Assignment:** Week 2 — Task 3
-
-**Version:** 1.0.0
+[Week 2 Repository](https://github.com/kanav2401/week2-assignment)
 
 ---
 
-## 🎓 Internship Information
+Developed as Task 3 of the WeIntern Full Stack Development
+Internship — Week 2.
 
-This project was developed as part of the Full Stack Development Internship.
-
-| Assignment | Details |
-|---|---|
-| Week | Week 2 |
-| Task | Task 3 |
-| Project | SecureAuth |
-| Category | User Authentication System |
-| Development Stack | MERN |
-| Database | MongoDB Atlas |
-| API Testing | Postman |
-
----
-
-## 📄 Usage
-
-This project is developed for educational, internship and portfolio demonstration purposes.
-
----
-
-<div align="center">
-
-### 🛡️ SecureAuth
-
-**Secure Authentication • Modern Interface • Full Stack Development**
-
-Developed by Kanav Sharma
-
-</div>
+Copyright © 2026 Kanav Sharma.

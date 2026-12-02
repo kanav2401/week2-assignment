@@ -1,16 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Week 2 Full Stack Development Internship projects by Kanav Sharma, featuring Nexora Technologies, StaffHub and SecureAuth.">
+
+    <meta name="theme-color" content="#0f172a">
 
     <title>Week 2 Assignments | Full Stack Development</title>
 
     <style>
+        /* ==============================
+           GLOBAL STYLES
+        ============================== */
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -19,27 +35,46 @@
             color: #f8fafc;
             min-height: 100vh;
             line-height: 1.6;
+            display: flex;
+            flex-direction: column;
         }
+
+        a:focus-visible {
+            outline: 3px solid #a5b4fc;
+            outline-offset: 4px;
+        }
+
+        /* ==============================
+           HEADER
+        ============================== */
 
         header {
             text-align: center;
-            padding: 70px 20px 40px;
+            padding: 65px 20px 40px;
+            background: radial-gradient(
+                ellipse at top,
+                rgba(79, 70, 229, 0.16),
+                transparent 70%
+            );
         }
 
         .badge {
             display: inline-block;
             padding: 8px 18px;
             background: #1e293b;
+            border: 1px solid #334155;
             color: #93c5fd;
             border-radius: 30px;
             font-size: 13px;
+            font-weight: bold;
             letter-spacing: 1px;
             margin-bottom: 20px;
         }
 
         h1 {
-            font-size: clamp(32px, 5vw, 48px);
+            font-size: clamp(32px, 5vw, 52px);
             margin-bottom: 12px;
+            line-height: 1.2;
         }
 
         header p {
@@ -47,16 +82,82 @@
             font-size: 17px;
         }
 
+        .developer {
+            margin-top: 8px;
+            color: #c7d2fe;
+            font-size: 15px;
+        }
+
+        /* ==============================
+           PROJECT OVERVIEW
+        ============================== */
+
+        .overview {
+            max-width: 760px;
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            text-align: center;
+            padding: 20px 12px;
+        }
+
+        .stat-number {
+            display: block;
+            color: #a5b4fc;
+            font-size: 30px;
+            font-weight: bold;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* ==============================
+           MAIN CONTAINER
+        ============================== */
+
         .container {
+            width: 100%;
             max-width: 1200px;
             margin: auto;
-            padding: 25px 24px 60px;
+            padding: 20px 24px 60px;
+            flex: 1;
         }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* ==============================
+           PROJECT GRID
+        ============================== */
 
         .projects {
             display: grid;
             grid-template-columns: repeat(
-                auto-fit, minmax(min(100%, 300px), 1fr)
+                auto-fit,
+                minmax(min(100%, 300px), 1fr)
             );
             gap: 25px;
         }
@@ -65,15 +166,27 @@
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 18px;
-            padding: 30px;
+            padding: 28px;
             display: flex;
             flex-direction: column;
-            transition: 0.3s;
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
         }
 
         .card:hover {
             transform: translateY(-6px);
             border-color: #6366f1;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
         .task-number {
@@ -81,7 +194,26 @@
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 2px;
-            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
         }
 
         .project-icon {
@@ -89,9 +221,10 @@
             margin-bottom: 18px;
         }
 
-        .card h2 {
+        .card h3 {
             font-size: 26px;
             margin-bottom: 8px;
+            line-height: 1.3;
         }
 
         .subtitle {
@@ -107,11 +240,17 @@
             flex-grow: 1;
         }
 
+        /* ==============================
+           TECHNOLOGY TAGS
+        ============================== */
+
         .technologies {
             display: flex;
             flex-wrap: wrap;
+            align-content: flex-start;
             gap: 8px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
+            min-height: 70px;
         }
 
         .technologies span {
@@ -122,24 +261,55 @@
             font-size: 12px;
         }
 
+        /* ==============================
+           HOSTING INFORMATION
+        ============================== */
+
+        .hosting {
+            border-top: 1px solid #334155;
+            padding-top: 15px;
+            margin-bottom: 15px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .hosting strong {
+            color: #cbd5e1;
+        }
+
+        /* ==============================
+           BUTTONS
+        ============================== */
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+
         .btn {
             display: block;
             text-decoration: none;
             text-align: center;
-            padding: 12px 20px;
+            padding: 12px 16px;
             border-radius: 8px;
+            font-size: 14px;
             font-weight: bold;
-            margin-top: 10px;
-            transition: 0.2s;
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
         }
 
         .primary {
             background: #4f46e5;
-            color: white;
+            color: #ffffff;
+            border: 1px solid #4f46e5;
         }
 
         .primary:hover {
             background: #6366f1;
+            border-color: #6366f1;
         }
 
         .secondary {
@@ -149,7 +319,82 @@
 
         .secondary:hover {
             background: #334155;
+            border-color: #64748b;
         }
+
+        .details {
+            border: 1px solid transparent;
+            color: #a5b4fc;
+        }
+
+        .details:hover {
+            background: #334155;
+        }
+
+        /* ==============================
+           DEPLOYMENT NOTICE
+        ============================== */
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-left: 4px solid #818cf8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 35px;
+        }
+
+        .notice-icon {
+            font-size: 22px;
+        }
+
+        .notice h3 {
+            color: #e2e8f0;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .notice p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* ==============================
+           REPOSITORY SECTION
+        ============================== */
+
+        .repository {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px 20px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+        }
+
+        .repository h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .repository p {
+            color: #94a3b8;
+            font-size: 14px;
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+
+        .repository .btn {
+            display: inline-block;
+            min-width: 220px;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
 
         footer {
             text-align: center;
@@ -159,36 +404,206 @@
             font-size: 14px;
         }
 
+        footer p {
+            margin-bottom: 6px;
+        }
+
         footer a {
             color: #a5b4fc;
             text-decoration: none;
         }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 45px 20px 30px;
+            }
+
+            .container {
+                padding: 15px 18px 40px;
+            }
+
+            .projects {
+                gap: 20px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .technologies {
+                min-height: auto;
+            }
+
+            .overview {
+                gap: 10px;
+            }
+
+            .stat {
+                padding: 15px 8px;
+            }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            header p {
+                font-size: 15px;
+            }
+
+            .card h3 {
+                font-size: 23px;
+            }
+
+            .section-heading h2 {
+                font-size: 24px;
+            }
+
+            .notice {
+                padding: 16px;
+            }
+
+            .repository .btn {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
     </style>
+
 </head>
 
 <body>
 
+    <!-- ==============================
+         HEADER
+    =============================== -->
+
     <header>
-        <span class="badge">WEINTERN INTERNSHIP</span>
+
+        <span class="badge">
+            WEINTERN INTERNSHIP
+        </span>
 
         <h1>Week 2 Assignments</h1>
 
         <p>Full Stack Development Internship</p>
-        <p>Developed by Kanav Sharma</p>
+
+        <p class="developer">
+            Developed by Kanav Sharma
+        </p>
+
     </header>
+
+    <!-- ==============================
+         MAIN CONTENT
+    =============================== -->
 
     <main class="container">
 
-        <section class="projects">
+        <!-- Project Overview -->
 
-            <!-- Task 1 -->
+        <section class="overview"
+                 aria-label="Project completion overview">
+
+            <div class="stat">
+                <span class="stat-number">03</span>
+                <span class="stat-label">
+                    Completed Projects
+                </span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-number">03</span>
+                <span class="stat-label">
+                    Live Deployments
+                </span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-number">02</span>
+                <span class="stat-label">
+                    MERN Applications
+                </span>
+            </div>
+
+        </section>
+
+        <!-- Section Heading -->
+
+        <div class="section-heading">
+
+            <h2>Explore My Projects</h2>
+
+            <p>
+                Three projects covering responsive web
+                development, database management and
+                user authentication.
+            </p>
+
+        </div>
+
+        <!-- ==============================
+             PROJECT CARDS
+        =============================== -->
+
+        <section class="projects"
+                 aria-label="Week 2 projects">
+
+            <!-- ==============================
+                 TASK 1 — NEXORA
+            =============================== -->
 
             <article class="card">
 
-                <div class="task-number">TASK 01</div>
-                <div class="project-icon">🌐</div>
+                <div class="card-top">
 
-                <h2>Nexora Technologies</h2>
+                    <div class="task-number">
+                        TASK 01
+                    </div>
+
+                    <span class="status">
+                        <span class="status-dot"></span>
+                        DEPLOYED
+                    </span>
+
+                </div>
+
+                <div class="project-icon"
+                     aria-hidden="true">
+                    🌐
+                </div>
+
+                <h3>Nexora Technologies</h3>
 
                 <p class="subtitle">
                     Responsive Company Website
@@ -197,38 +612,72 @@
                 <p class="description">
                     A modern, responsive company website
                     featuring Home, About, Services and
-                    Contact pages with interactive navigation
-                    and form validation.
+                    Contact pages with interactive navigation,
+                    responsive layouts and form validation.
                 </p>
 
                 <div class="technologies">
                     <span>HTML5</span>
                     <span>CSS3</span>
                     <span>JavaScript</span>
+                    <span>Responsive Design</span>
                 </div>
 
-                <a href="./company-website/"
-                   class="btn primary">
-                    View Live Project
-                </a>
+                <div class="hosting">
+                    <strong>Hosting:</strong>
+                    GitHub Pages
+                </div>
 
-                <a href="https://github.com/kanav2401/week2-assignment/tree/main/company-website"
-                   class="btn secondary"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View Source Code
-                </a>
+                <div class="card-actions">
+
+                    <a href="./company-website/"
+                       class="btn primary">
+                        View Live Project
+                    </a>
+
+                    <a href="https://github.com/kanav2401/week2-assignment/tree/main/company-website"
+                       class="btn secondary"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Source Code
+                    </a>
+
+                    <a href="https://github.com/kanav2401/week2-assignment/blob/main/company-website/README.md"
+                       class="btn details"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Project Documentation
+                    </a>
+
+                </div>
 
             </article>
 
-            <!-- Task 2 -->
+            <!-- ==============================
+                 TASK 2 — STAFFHUB
+            =============================== -->
 
             <article class="card">
 
-                <div class="task-number">TASK 02</div>
-                <div class="project-icon">👥</div>
+                <div class="card-top">
 
-                <h2>StaffHub</h2>
+                    <div class="task-number">
+                        TASK 02
+                    </div>
+
+                    <span class="status">
+                        <span class="status-dot"></span>
+                        DEPLOYED
+                    </span>
+
+                </div>
+
+                <div class="project-icon"
+                     aria-hidden="true">
+                    👥
+                </div>
+
+                <h3>StaffHub</h3>
 
                 <p class="subtitle">
                     Employee Management System
@@ -237,8 +686,8 @@
                 <p class="description">
                     A full-stack employee management system
                     supporting CRUD operations, searching,
-                    sorting, input validation and persistent
-                    database storage.
+                    sorting, input validation, REST APIs
+                    and persistent database storage.
                 </p>
 
                 <div class="technologies">
@@ -246,30 +695,64 @@
                     <span>Node.js</span>
                     <span>Express</span>
                     <span>MongoDB</span>
+                    <span>REST API</span>
                 </div>
 
-                <a href="./employee-management/"
-                   class="btn primary">
-                    View Live Project
-                </a>
+                <div class="hosting">
+                    <strong>Hosting:</strong>
+                    GitHub Pages + Render
+                </div>
 
-                <a href="https://github.com/kanav2401/week2-assignment/tree/main/employee-management"
-                   class="btn secondary"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View Source Code
-                </a>
+                <div class="card-actions">
+
+                    <a href="./employee-management/"
+                       class="btn primary">
+                        View Live Project
+                    </a>
+
+                    <a href="https://github.com/kanav2401/week2-assignment/tree/main/employee-management"
+                       class="btn secondary"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Source Code
+                    </a>
+
+                    <a href="https://github.com/kanav2401/week2-assignment/blob/main/employee-management/README.md"
+                       class="btn details"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Project Documentation
+                    </a>
+
+                </div>
 
             </article>
 
-            <!-- Task 3 -->
+            <!-- ==============================
+                 TASK 3 — SECUREAUTH
+            =============================== -->
 
             <article class="card">
 
-                <div class="task-number">TASK 03</div>
-                <div class="project-icon">🔐</div>
+                <div class="card-top">
 
-                <h2>SecureAuth</h2>
+                    <div class="task-number">
+                        TASK 03
+                    </div>
+
+                    <span class="status">
+                        <span class="status-dot"></span>
+                        DEPLOYED
+                    </span>
+
+                </div>
+
+                <div class="project-icon"
+                     aria-hidden="true">
+                    🔐
+                </div>
+
+                <h3>SecureAuth</h3>
 
                 <p class="subtitle">
                     Secure Authentication System
@@ -279,45 +762,142 @@
                     A full-stack authentication system with
                     user registration, login, protected routes,
                     JWT authentication, password hashing,
-                    session management and CSRF protection.
+                    session management, HttpOnly cookies
+                    and CSRF protection.
                 </p>
 
                 <div class="technologies">
                     <span>React</span>
                     <span>Node.js</span>
+                    <span>Express</span>
                     <span>MongoDB</span>
                     <span>JWT</span>
                     <span>Bcrypt</span>
                 </div>
 
-                <a href="./authentication-system/"
-                   class="btn primary">
-                    View Project Details
-                </a>
+                <div class="hosting">
+                    <strong>Hosting:</strong>
+                    Render + MongoDB Atlas
+                </div>
 
-                <a href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system"
-                   class="btn secondary"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View Source Code
-                </a>
+                <div class="card-actions">
+
+                    <a href="https://secureauth-3wbz.onrender.com/"
+                       class="btn primary"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Live Project
+                    </a>
+
+                    <a href="https://github.com/kanav2401/week2-assignment/tree/main/authentication-system"
+                       class="btn secondary"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Source Code
+                    </a>
+
+                    <a href="./authentication-system/"
+                       class="btn details">
+                        Project Details & Documentation
+                    </a>
+
+                </div>
 
             </article>
 
         </section>
 
+        <!-- ==============================
+             DEPLOYMENT NOTICE
+        =============================== -->
+
+        <aside class="notice">
+
+            <div class="notice-icon"
+                 aria-hidden="true">
+                ℹ️
+            </div>
+
+            <div>
+
+                <h3>Live Application Notice</h3>
+
+                <p>
+                    StaffHub and SecureAuth use Render-hosted
+                    services. Since these services are hosted
+                    on the free tier, the first request after
+                    inactivity may take a minute or longer.
+                    Please wait for the service to start and
+                    retry if necessary. Use fictional information
+                    and demo credentials when testing.
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- ==============================
+             GITHUB REPOSITORY
+        =============================== -->
+
+        <section class="repository">
+
+            <h2>Complete Project Repository</h2>
+
+            <p>
+                Explore the complete source code,
+                project documentation, installation
+                instructions, screenshots and API
+                testing resources for the Week 2 assignments.
+            </p>
+
+            <a href="https://github.com/kanav2401/week2-assignment"
+               class="btn primary"
+               target="_blank"
+               rel="noopener noreferrer">
+                View GitHub Repository
+            </a>
+
+        </section>
+
     </main>
 
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
     <footer>
-        <p>Week 2 | Full Stack Development | WeIntern</p>
 
         <p>
-            Developed by Kanav Sharma |
-            <a href="https://github.com/kanav2401/week2-assignment">
-                GitHub Repository
+            Week 2 | Full Stack Development | WeIntern
+        </p>
+
+        <p>
+            Designed and Developed by Kanav Sharma
+        </p>
+
+        <p>
+            <a href="https://github.com/kanav2401"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub Profile
+            </a>
+
+            |
+
+            <a href="https://github.com/kanav2401/week2-assignment"
+               target="_blank"
+               rel="noopener noreferrer">
+                Project Repository
             </a>
         </p>
+
+        <p>
+            &copy; 2026 Kanav Sharma
+        </p>
+
     </footer>
 
 </body>
+
 </html>
