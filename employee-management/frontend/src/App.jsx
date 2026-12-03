@@ -1,8 +1,7 @@
-
 import { useEffect, useState } from "react";
 
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   Link,
@@ -48,6 +47,7 @@ const NotFound = () => {
   return (
     <div className="not-found-page">
       <div className="card not-found-card">
+
         <div className="not-found-icon">
           <AlertCircle
             size={60}
@@ -67,6 +67,7 @@ const NotFound = () => {
         </p>
 
         <div className="not-found-actions">
+
           <Link
             to="/"
             className="btn btn-primary"
@@ -84,7 +85,9 @@ const NotFound = () => {
 
             View Employees
           </Link>
+
         </div>
+
       </div>
     </div>
   );
@@ -135,6 +138,7 @@ const AppLayout = () => {
 
   return (
     <div className="app-layout">
+
       {/* Application sidebar */}
       <Sidebar
         isOpen={sidebarOpen}
@@ -143,6 +147,7 @@ const AppLayout = () => {
 
       {/* Main application content */}
       <div className="app-main">
+
         {/* Top navigation bar */}
         <Navbar
           onMenuClick={handleOpenSidebar}
@@ -156,8 +161,10 @@ const AppLayout = () => {
           className="app-content"
           id="main-content"
         >
+
           <Routes>
-            {/* Dashboard page */}
+
+            {/* Default dashboard page */}
             <Route
               path="/"
               element={<Dashboard />}
@@ -190,11 +197,14 @@ const AppLayout = () => {
               path="*"
               element={<NotFound />}
             />
+
           </Routes>
+
         </main>
 
         {/* Application footer */}
         <footer className="app-footer">
+
           <div className="app-footer-left">
             <p>
               © {new Date().getFullYear()} StaffHub.
@@ -203,6 +213,7 @@ const AppLayout = () => {
           </div>
 
           <div className="app-footer-right">
+
             <span>
               Employee Management System
             </span>
@@ -212,19 +223,25 @@ const AppLayout = () => {
             </span>
 
             <span>Version 1.0.0</span>
+
           </div>
+
         </footer>
+
       </div>
+
     </div>
   );
 };
 
 // Root application component
+// HashRouter supports GitHub Pages deployment
+// and prevents errors when refreshing internal routes.
 const App = () => {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AppLayout />
-    </BrowserRouter>
+    </HashRouter>
   );
 };
 
